@@ -1,0 +1,6 @@
+{
+  "name": "Classmate",
+  "description": "Student-first macOS AI study partner with Hey Classmate ambient voice wake, camera optical pinpoint, visual guardrail pauses, and step settlement.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
