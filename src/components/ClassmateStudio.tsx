@@ -23,6 +23,7 @@ import {
   ClassmateLandingPage,
   LandingTargetView,
 } from './ClassmateLandingPage';
+import { DifferentSoundsStudio } from './DifferentSoundsStudio';
 import { GuardrailPauseStudio } from './GuardrailPauseStudio';
 import { LogoStageCanvas } from './LogoStageCanvas';
 import { StepSettlementStudio } from './StepSettlementStudio';
@@ -34,7 +35,8 @@ type AppTab =
   | 'workspace'
   | 'camera'
   | 'guardrail-settle'
-  | 'studio';
+  | 'studio'
+  | 'sounds';
 
 interface ClassmateStudioProps {
   darkMode: boolean;
@@ -219,6 +221,7 @@ export const ClassmateStudio: React.FC<ClassmateStudioProps> = ({
     { id: 'camera', label: 'Camera Lock' },
     { id: 'guardrail-settle', label: 'Guardrail & Settle' },
     { id: 'studio', label: 'Presence & Boot' },
+    { id: 'sounds', label: 'Different Sounds' },
   ];
 
   return (
@@ -322,6 +325,14 @@ export const ClassmateStudio: React.FC<ClassmateStudioProps> = ({
 
       {activeTab === 'camera' && (
         <CameraPinpointStudio
+          darkMode={darkMode}
+          soundEnabled={soundEnabled}
+          onToggleSound={handleToggleSound}
+        />
+      )}
+
+      {activeTab === 'sounds' && (
+        <DifferentSoundsStudio
           darkMode={darkMode}
           soundEnabled={soundEnabled}
           onToggleSound={handleToggleSound}
