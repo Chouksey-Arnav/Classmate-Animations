@@ -101,12 +101,12 @@ export const DifferentSoundsStudio: React.FC<DifferentSoundsStudioProps> = ({
 
         const ctx = canvas.getContext('2d');
         if (ctx) {
-          const bg = darkMode ? '#090B10' : '#F6F5F1';
+          const bg = darkMode ? '#090B10' : '#F8FAFC';
           const gridLine = darkMode
             ? 'rgba(255,255,255,0.06)'
-            : 'rgba(30,34,38,0.07)';
-          const terracotta = darkMode ? '#E86A42' : '#D85A34';
-          const ink = darkMode ? '#F3F4F6' : '#1E2226';
+            : 'rgba(15,23,42,0.07)';
+          const cobalt = darkMode ? '#60A5FA' : '#2563EB';
+          const ink = darkMode ? '#F8FAFC' : '#0F172A';
 
           ctx.fillStyle = bg;
           ctx.fillRect(0, 0, w, h);
@@ -139,16 +139,16 @@ export const DifferentSoundsStudio: React.FC<DifferentSoundsStudioProps> = ({
               ctx.fillStyle =
                 Math.abs(i - 12) < 5
                   ? darkMode
-                    ? 'rgba(232,106,66,0.45)'
-                    : 'rgba(216,90,52,0.35)'
+                    ? 'rgba(59,130,246,0.45)'
+                    : 'rgba(37,99,235,0.32)'
                   : darkMode
-                  ? 'rgba(243,244,246,0.14)'
-                  : 'rgba(30,34,38,0.12)';
+                  ? 'rgba(248,250,252,0.14)'
+                  : 'rgba(15,23,42,0.11)';
               ctx.fillRect(bx, h / 2 - bh / 2, barW, bh);
             }
 
             // Crisp live oscilloscope trace
-            ctx.strokeStyle = terracotta;
+            ctx.strokeStyle = cobalt;
             ctx.lineWidth = 2 * dpr;
             ctx.lineJoin = 'round';
             ctx.beginPath();
@@ -346,15 +346,15 @@ export const DifferentSoundsStudio: React.FC<DifferentSoundsStudioProps> = ({
   const answerOptions = SOUND_PRESETS.filter((p) => p.category === 'answering');
 
   return (
-    <main className="max-w-7xl mx-auto px-6 py-8 space-y-6">
+    <main className="max-w-6xl mx-auto px-6 py-8 sm:py-10 space-y-6">
       {/* Header Row */}
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-xs font-medium text-[#C24822] dark:text-[#E86A42]">
+          <p className="text-xs font-medium text-[#2563EB] dark:text-[#60A5FA]">
             Acoustic & Timing Sandbox · 21 Chimes & Thinking Loops
           </p>
-          <h1 className="mt-1 font-display text-2xl sm:text-3xl font-semibold tracking-tight text-balance">
-            Experiment with Classmate’s different sounds and turn timings.
+          <h1 className="mt-1 font-display text-2xl sm:text-3xl font-semibold tracking-tight text-[#0F172A] dark:text-[#F8FAFC] text-balance">
+            Calibrate turn acoustics, timing gaps, and harmonic feedback.
           </h1>
         </div>
 
@@ -363,7 +363,7 @@ export const DifferentSoundsStudio: React.FC<DifferentSoundsStudioProps> = ({
             <button
               type="button"
               onClick={stopAllPlayback}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-lg border border-[#D85A34]/40 bg-[#D85A34]/10 text-[#C24822] dark:text-[#E86A42] text-xs font-semibold transition-colors whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[38px] rounded-lg border border-[#2563EB]/40 bg-[#2563EB]/10 text-[#2563EB] dark:text-[#60A5FA] text-xs font-semibold transition-colors whitespace-nowrap shrink-0"
             >
               <Square className="w-3.5 h-3.5" />
               <span>Stop Audio</span>
@@ -373,12 +373,12 @@ export const DifferentSoundsStudio: React.FC<DifferentSoundsStudioProps> = ({
           <button
             type="button"
             onClick={onToggleSound}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-lg border border-black/10 dark:border-white/12 text-xs font-medium hover:bg-black/[0.03] dark:hover:bg-white/[0.05] transition-colors whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[38px] rounded-lg border border-[#E5E7EB] dark:border-white/[0.12] bg-white dark:bg-[#11141C] text-xs font-medium text-[#0F172A] dark:text-[#F8FAFC] hover:bg-[#F3F4F6] dark:hover:bg-white/[0.05] transition-colors whitespace-nowrap shrink-0"
           >
             {soundEnabled ? (
-              <Volume2 className="w-3.5 h-3.5" />
+              <Volume2 className="w-3.5 h-3.5 text-[#2563EB] dark:text-[#60A5FA]" />
             ) : (
-              <VolumeX className="w-3.5 h-3.5" />
+              <VolumeX className="w-3.5 h-3.5 text-[#64748B]" />
             )}
             <span>{soundEnabled ? 'Audio On' : 'Audio Muted'}</span>
           </button>
@@ -386,21 +386,21 @@ export const DifferentSoundsStudio: React.FC<DifferentSoundsStudioProps> = ({
       </div>
 
       {/* Turn-Timing Sequencer Bar */}
-      <section className="rounded-xl border border-black/[0.08] dark:border-white/[0.09] bg-white dark:bg-[#12151C] p-5 space-y-4">
+      <section className="rounded-2xl border border-[#E5E7EB] dark:border-white/[0.09] bg-white dark:bg-[#11141C] p-5 space-y-4 shadow-[0_14px_40px_-16px_rgba(15,23,42,0.06)] dark:shadow-none">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <p className="text-xs font-medium text-[#7A8088] dark:text-[#8E95A2]">
+            <p className="text-xs font-medium text-[#64748B] dark:text-[#94A3B8]">
               Turn-Timing Sequencer · Chain Sounds & Gaps Together
             </p>
-            <p className="mt-0.5 text-sm font-medium text-[#1E2226] dark:text-[#F3F4F6]">
-              Hear how Wake, Speech Commit, Thinking Loop, Answer Pick-Up, and Hand-Off flow back-to-back.
+            <p className="mt-0.5 text-sm font-medium text-[#0F172A] dark:text-[#F8FAFC]">
+              Audition Wake, Speech Commit, Thinking Loop, Answer Pick-Up, and Hand-Off in sequence.
             </p>
           </div>
 
           <button
             type="button"
             onClick={handlePlayTurnFlow}
-            className="inline-flex items-center gap-2 px-4 py-2 min-h-[40px] rounded-lg bg-[#C24822] hover:bg-[#AE3F1C] text-white text-xs font-semibold transition-colors whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-2 px-4 py-2 min-h-[38px] rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-semibold shadow-sm transition-colors whitespace-nowrap shrink-0"
           >
             {turnPhase ? (
               <>
@@ -459,24 +459,24 @@ export const DifferentSoundsStudio: React.FC<DifferentSoundsStudioProps> = ({
             return (
               <div
                 key={item.num}
-                className={`rounded-lg border p-3 space-y-2 transition-colors ${
+                className={`rounded-xl border p-3 space-y-2 transition-colors ${
                   active
-                    ? 'border-[#D85A34] bg-[#D85A34]/[0.07] dark:border-[#E86A42] dark:bg-[#E86A42]/[0.1]'
-                    : 'border-black/[0.08] dark:border-white/[0.08] bg-[#FBFBF9] dark:bg-[#0E1015]'
+                    ? 'border-[#2563EB] bg-[#2563EB]/[0.06] dark:border-[#3B82F6] dark:bg-[#3B82F6]/[0.1]'
+                    : 'border-[#E5E7EB] dark:border-white/[0.08] bg-[#F9FAFB] dark:bg-[#0B0E15]'
                 }`}
               >
                 <div className="flex items-center justify-between text-[11px] font-mono-tabular">
                   <span
                     className={
                       active
-                        ? 'font-semibold text-[#C24822] dark:text-[#E86A42]'
-                        : 'text-[#5B626B] dark:text-[#9CA3AF]'
+                        ? 'font-semibold text-[#2563EB] dark:text-[#60A5FA]'
+                        : 'text-[#64748B] dark:text-[#94A3B8]'
                     }
                   >
                     {item.num}
                   </span>
                   {active && (
-                    <span className="text-[#C24822] dark:text-[#E86A42] font-semibold">
+                    <span className="text-[#2563EB] dark:text-[#60A5FA] font-semibold">
                       Playing
                     </span>
                   )}
@@ -485,7 +485,7 @@ export const DifferentSoundsStudio: React.FC<DifferentSoundsStudioProps> = ({
                   value={item.value}
                   onChange={(e) => item.onChange(e.target.value)}
                   aria-label={`${item.num} sound choice`}
-                  className="w-full rounded-md border border-black/10 dark:border-white/12 bg-white dark:bg-[#171B24] px-2.5 py-1.5 text-xs font-medium text-[#1E2226] dark:text-[#F3F4F6]"
+                  className="w-full rounded-lg border border-[#E5E7EB] dark:border-white/[0.12] bg-white dark:bg-[#161A24] px-2.5 py-1.5 text-xs font-medium text-[#0F172A] dark:text-[#F8FAFC]"
                 >
                   {item.options.map((opt) => (
                     <option key={opt.id} value={opt.id}>
@@ -499,13 +499,13 @@ export const DifferentSoundsStudio: React.FC<DifferentSoundsStudioProps> = ({
         </div>
 
         {/* 4 Editable Timing Gap Sliders */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-2 border-t border-black/[0.06] dark:border-white/[0.08]">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-3 border-t border-[#E5E7EB] dark:border-white/[0.08]">
           <div>
             <div className="flex justify-between text-xs mb-1">
-              <span className="text-[#5B626B] dark:text-[#9CA3AF]">
+              <span className="text-[#475569] dark:text-[#94A3B8]">
                 Post-Speech Tail
               </span>
-              <span className="font-mono-tabular font-medium">
+              <span className="font-mono-tabular font-medium text-[#0F172A] dark:text-[#F8FAFC]">
                 {postSpeechGapMs} ms
               </span>
             </div>
@@ -517,16 +517,16 @@ export const DifferentSoundsStudio: React.FC<DifferentSoundsStudioProps> = ({
               value={postSpeechGapMs}
               onChange={(e) => setPostSpeechGapMs(Number(e.target.value))}
               aria-label="Post-Speech Tail milliseconds"
-              className="w-full accent-[#D85A34] cursor-pointer"
+              className="w-full accent-[#2563EB] cursor-pointer"
             />
           </div>
 
           <div>
             <div className="flex justify-between text-xs mb-1">
-              <span className="text-[#5B626B] dark:text-[#9CA3AF]">
+              <span className="text-[#475569] dark:text-[#94A3B8]">
                 Thinking Loop Hold
               </span>
-              <span className="font-mono-tabular font-medium">
+              <span className="font-mono-tabular font-medium text-[#0F172A] dark:text-[#F8FAFC]">
                 {thinkingHoldMs} ms
               </span>
             </div>
@@ -538,16 +538,16 @@ export const DifferentSoundsStudio: React.FC<DifferentSoundsStudioProps> = ({
               value={thinkingHoldMs}
               onChange={(e) => setThinkingHoldMs(Number(e.target.value))}
               aria-label="Thinking Loop Hold milliseconds"
-              className="w-full accent-[#D85A34] cursor-pointer"
+              className="w-full accent-[#2563EB] cursor-pointer"
             />
           </div>
 
           <div>
             <div className="flex justify-between text-xs mb-1">
-              <span className="text-[#5B626B] dark:text-[#9CA3AF]">
+              <span className="text-[#475569] dark:text-[#94A3B8]">
                 Pre-Answer Breath
               </span>
-              <span className="font-mono-tabular font-medium">
+              <span className="font-mono-tabular font-medium text-[#0F172A] dark:text-[#F8FAFC]">
                 {preAnswerBreathMs} ms
               </span>
             </div>
@@ -559,16 +559,16 @@ export const DifferentSoundsStudio: React.FC<DifferentSoundsStudioProps> = ({
               value={preAnswerBreathMs}
               onChange={(e) => setPreAnswerBreathMs(Number(e.target.value))}
               aria-label="Pre-Answer Breath milliseconds"
-              className="w-full accent-[#D85A34] cursor-pointer"
+              className="w-full accent-[#2563EB] cursor-pointer"
             />
           </div>
 
           <div>
             <div className="flex justify-between text-xs mb-1">
-              <span className="text-[#5B626B] dark:text-[#9CA3AF]">
+              <span className="text-[#475569] dark:text-[#94A3B8]">
                 Hand-Off Pause
               </span>
-              <span className="font-mono-tabular font-medium">
+              <span className="font-mono-tabular font-medium text-[#0F172A] dark:text-[#F8FAFC]">
                 {handoffGapMs} ms
               </span>
             </div>
@@ -580,7 +580,7 @@ export const DifferentSoundsStudio: React.FC<DifferentSoundsStudioProps> = ({
               value={handoffGapMs}
               onChange={(e) => setHandoffGapMs(Number(e.target.value))}
               aria-label="Hand-Off Pause milliseconds"
-              className="w-full accent-[#D85A34] cursor-pointer"
+              className="w-full accent-[#2563EB] cursor-pointer"
             />
           </div>
         </div>
@@ -590,7 +590,7 @@ export const DifferentSoundsStudio: React.FC<DifferentSoundsStudioProps> = ({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Left/Main Zone: Category Filter + 21 Sound Cards */}
         <div className="lg:col-span-7 space-y-4">
-          <div className="flex items-center gap-1 p-1 rounded-lg bg-black/[0.04] dark:bg-white/[0.06] overflow-x-auto">
+          <div className="flex items-center gap-1 p-1 rounded-lg border border-[#E5E7EB] dark:border-white/[0.08] bg-[#F3F4F6] dark:bg-white/[0.05] overflow-x-auto">
             {SOUND_CATEGORIES.map((cat) => {
               const active = activeCategory === cat.id;
               return (
@@ -598,10 +598,10 @@ export const DifferentSoundsStudio: React.FC<DifferentSoundsStudioProps> = ({
                   key={cat.id}
                   type="button"
                   onClick={() => setActiveCategory(cat.id)}
-                  className={`px-3 py-1.5 min-h-[36px] rounded-md text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
+                  className={`px-3 py-1.5 min-h-[34px] rounded-md text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
                     active
-                      ? 'bg-white dark:bg-[#1E2430] text-[#1E2226] dark:text-white shadow-sm'
-                      : 'text-[#5B626B] dark:text-[#9CA3AF] hover:text-[#1E2226] dark:hover:text-white'
+                      ? 'bg-white dark:bg-[#1A1F2C] text-[#0F172A] dark:text-white shadow-sm'
+                      : 'text-[#475569] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-white'
                   }`}
                 >
                   {cat.label}
@@ -625,15 +625,15 @@ export const DifferentSoundsStudio: React.FC<DifferentSoundsStudioProps> = ({
                 <div
                   key={preset.id}
                   onClick={() => setSelectedId(preset.id)}
-                  className={`rounded-xl border p-4 flex flex-col justify-between gap-3 cursor-pointer transition-colors ${
+                  className={`rounded-2xl border p-4 flex flex-col justify-between gap-3 cursor-pointer transition-colors ${
                     isSelected
-                      ? 'border-[#D85A34] dark:border-[#E86A42] bg-white dark:bg-[#141822]'
-                      : 'border-black/[0.08] dark:border-white/[0.09] bg-white dark:bg-[#12151C] hover:border-black/20 dark:hover:border-white/20'
+                      ? 'border-[#2563EB] dark:border-[#3B82F6] bg-white dark:bg-[#141925] shadow-sm'
+                      : 'border-[#E5E7EB] dark:border-white/[0.09] bg-white dark:bg-[#11141C] hover:border-[#2563EB]/40 dark:hover:border-white/20'
                   }`}
                 >
                   <div className="space-y-1.5">
-                    <div className="flex items-center justify-between gap-2 text-[11px] font-mono-tabular text-[#7A8088] dark:text-[#8E95A2]">
-                      <span className="text-[#C24822] dark:text-[#E86A42] font-medium">
+                    <div className="flex items-center justify-between gap-2 text-[11px] font-mono-tabular text-[#64748B] dark:text-[#94A3B8]">
+                      <span className="text-[#2563EB] dark:text-[#60A5FA] font-medium">
                         {preset.categoryLabel} · {preset.takeLabel}
                       </span>
                       <span>
@@ -643,17 +643,17 @@ export const DifferentSoundsStudio: React.FC<DifferentSoundsStudioProps> = ({
                       </span>
                     </div>
 
-                    <h2 className="font-display text-base font-semibold tracking-tight text-[#1E2226] dark:text-[#F3F4F6]">
+                    <h2 className="font-display text-base font-semibold tracking-tight text-[#0F172A] dark:text-[#F8FAFC]">
                       {preset.name}
                     </h2>
 
-                    <p className="text-xs text-[#5B626B] dark:text-[#9CA3AF] leading-relaxed">
+                    <p className="text-xs text-[#475569] dark:text-[#94A3B8] leading-relaxed">
                       {preset.description}
                     </p>
                   </div>
 
-                  <div className="pt-2 border-t border-black/[0.06] dark:border-white/[0.07] flex items-center justify-between gap-3">
-                    <span className="text-[11px] text-[#7A8088] dark:text-[#8E95A2] truncate">
+                  <div className="pt-2.5 border-t border-[#E5E7EB] dark:border-white/[0.07] flex items-center justify-between gap-3">
+                    <span className="text-[11px] text-[#64748B] dark:text-[#94A3B8] truncate">
                       {preset.whenUsed}
                     </span>
 
@@ -663,10 +663,10 @@ export const DifferentSoundsStudio: React.FC<DifferentSoundsStudioProps> = ({
                         e.stopPropagation();
                         handlePlayOrTogglePreset(preset);
                       }}
-                      className={`inline-flex items-center gap-1.5 px-3 py-2 min-h-[38px] rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
+                      className={`inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[34px] rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
                         isLooping || isFlashing
-                          ? 'bg-[#C24822] text-white'
-                          : 'bg-[#1E2226] dark:bg-white text-white dark:text-[#0B0C0F] hover:opacity-90'
+                          ? 'bg-[#2563EB] text-white'
+                          : 'bg-[#0F172A] dark:bg-white text-white dark:text-[#0F172A] hover:opacity-90'
                       }`}
                     >
                       {isLooping ? (
@@ -689,16 +689,16 @@ export const DifferentSoundsStudio: React.FC<DifferentSoundsStudioProps> = ({
         </div>
 
         {/* Right Zone: Live Oscilloscope + Tinker Deck + Export */}
-        <aside className="lg:col-span-5 lg:sticky lg:top-24 rounded-xl border border-black/[0.08] dark:border-white/[0.09] bg-white dark:bg-[#12151C] p-5 space-y-5">
+        <aside className="lg:col-span-5 lg:sticky lg:top-24 rounded-2xl border border-[#E5E7EB] dark:border-white/[0.09] bg-white dark:bg-[#11141C] p-5 space-y-5 shadow-[0_14px_40px_-16px_rgba(15,23,42,0.06)] dark:shadow-none">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <p className="text-xs font-mono-tabular font-medium text-[#C24822] dark:text-[#E86A42]">
+              <p className="text-xs font-mono-tabular font-medium text-[#2563EB] dark:text-[#60A5FA]">
                 Selected Sound · {selectedPreset.categoryLabel}
               </p>
-              <h2 className="mt-0.5 font-display text-xl font-semibold tracking-tight">
+              <h2 className="mt-0.5 font-display text-xl font-semibold tracking-tight text-[#0F172A] dark:text-[#F8FAFC]">
                 {selectedPreset.name}
               </h2>
-              <p className="mt-1 text-xs text-[#5B626B] dark:text-[#9CA3AF]">
+              <p className="mt-1 text-xs text-[#475569] dark:text-[#94A3B8]">
                 {selectedPreset.whenUsed}
               </p>
             </div>
@@ -706,7 +706,7 @@ export const DifferentSoundsStudio: React.FC<DifferentSoundsStudioProps> = ({
             <button
               type="button"
               onClick={() => handlePlayOrTogglePreset(selectedPreset)}
-              className="inline-flex items-center gap-1.5 px-4 py-2 min-h-[40px] rounded-lg bg-[#C24822] hover:bg-[#AE3F1C] text-white text-xs font-semibold transition-colors whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-1.5 px-4 py-2 min-h-[38px] rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-semibold shadow-sm transition-colors whitespace-nowrap shrink-0"
             >
               {loopingId === selectedPreset.id ? (
                 <>
@@ -723,7 +723,7 @@ export const DifferentSoundsStudio: React.FC<DifferentSoundsStudioProps> = ({
           </div>
 
           {/* Live Web Audio Oscilloscope + 25-Band FFT */}
-          <div className="rounded-lg overflow-hidden border border-black/[0.08] dark:border-white/[0.08]">
+          <div className="rounded-xl overflow-hidden border border-[#E5E7EB] dark:border-white/[0.08]">
             <canvas
               ref={scopeCanvasRef}
               className="w-full h-32 block"
@@ -734,13 +734,13 @@ export const DifferentSoundsStudio: React.FC<DifferentSoundsStudioProps> = ({
           {/* 5 Precision Tinker Sliders */}
           <div className="space-y-3.5 pt-1">
             <div className="flex items-center justify-between">
-              <p className="text-xs font-medium text-[#7A8088] dark:text-[#8E95A2]">
+              <p className="text-xs font-medium text-[#64748B] dark:text-[#94A3B8]">
                 Tinker Controls
               </p>
               <button
                 type="button"
                 onClick={resetSelectedParams}
-                className="inline-flex items-center gap-1 text-xs font-medium text-[#5B626B] dark:text-[#9CA3AF] hover:text-[#1E2226] dark:hover:text-white transition-colors"
+                className="inline-flex items-center gap-1 text-xs font-medium text-[#475569] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-white transition-colors"
               >
                 <RotateCcw className="w-3 h-3" />
                 <span>Reset Defaults</span>
@@ -749,10 +749,10 @@ export const DifferentSoundsStudio: React.FC<DifferentSoundsStudioProps> = ({
 
             <div>
               <div className="flex justify-between text-xs mb-1">
-                <span className="text-[#5B626B] dark:text-[#9CA3AF]">
+                <span className="text-[#475569] dark:text-[#94A3B8]">
                   Pitch Shift
                 </span>
-                <span className="font-mono-tabular font-medium">
+                <span className="font-mono-tabular font-medium text-[#0F172A] dark:text-[#F8FAFC]">
                   {selectedParams.semitones > 0
                     ? `+${selectedParams.semitones}`
                     : selectedParams.semitones}{' '}
@@ -769,16 +769,16 @@ export const DifferentSoundsStudio: React.FC<DifferentSoundsStudioProps> = ({
                   updateSelectedParam('semitones', Number(e.target.value))
                 }
                 aria-label="Pitch shift in semitones"
-                className="w-full accent-[#D85A34] cursor-pointer"
+                className="w-full accent-[#2563EB] cursor-pointer"
               />
             </div>
 
             <div>
               <div className="flex justify-between text-xs mb-1">
-                <span className="text-[#5B626B] dark:text-[#9CA3AF]">
+                <span className="text-[#475569] dark:text-[#94A3B8]">
                   Warmth (Low-Pass Cutoff)
                 </span>
-                <span className="font-mono-tabular font-medium">
+                <span className="font-mono-tabular font-medium text-[#0F172A] dark:text-[#F8FAFC]">
                   {selectedParams.cutoffHz} Hz
                 </span>
               </div>
@@ -792,16 +792,16 @@ export const DifferentSoundsStudio: React.FC<DifferentSoundsStudioProps> = ({
                   updateSelectedParam('cutoffHz', Number(e.target.value))
                 }
                 aria-label="Warmth low-pass filter cutoff frequency in Hertz"
-                className="w-full accent-[#D85A34] cursor-pointer"
+                className="w-full accent-[#2563EB] cursor-pointer"
               />
             </div>
 
             <div>
               <div className="flex justify-between text-xs mb-1">
-                <span className="text-[#5B626B] dark:text-[#9CA3AF]">
+                <span className="text-[#475569] dark:text-[#94A3B8]">
                   Studio Air (Spatial Tail)
                 </span>
-                <span className="font-mono-tabular font-medium">
+                <span className="font-mono-tabular font-medium text-[#0F172A] dark:text-[#F8FAFC]">
                   {Math.round(selectedParams.airMix * 100)}%
                 </span>
               </div>
@@ -815,17 +815,17 @@ export const DifferentSoundsStudio: React.FC<DifferentSoundsStudioProps> = ({
                   updateSelectedParam('airMix', Number(e.target.value))
                 }
                 aria-label="Studio air spatial delay percentage"
-                className="w-full accent-[#D85A34] cursor-pointer"
+                className="w-full accent-[#2563EB] cursor-pointer"
               />
             </div>
 
             <div>
               <div className="flex justify-between text-xs mb-1">
-                <span className="text-[#5B626B] dark:text-[#9CA3AF]">
+                <span className="text-[#475569] dark:text-[#94A3B8]">
                   Envelope Tightness
                 </span>
-                <span className="font-mono-tabular font-medium">
-                  {selectedParams.tightness.toFixed(2)}x
+                <span className="font-mono-tabular font-medium text-[#0F172A] dark:text-[#F8FAFC]">
+                  {selectedParams.tightness.toFixed(2)}×
                 </span>
               </div>
               <input
@@ -838,16 +838,16 @@ export const DifferentSoundsStudio: React.FC<DifferentSoundsStudioProps> = ({
                   updateSelectedParam('tightness', Number(e.target.value))
                 }
                 aria-label="Envelope tightness speed multiplier"
-                className="w-full accent-[#D85A34] cursor-pointer"
+                className="w-full accent-[#2563EB] cursor-pointer"
               />
             </div>
 
             <div>
               <div className="flex justify-between text-xs mb-1">
-                <span className="text-[#5B626B] dark:text-[#9CA3AF]">
+                <span className="text-[#475569] dark:text-[#94A3B8]">
                   Output Level
                 </span>
-                <span className="font-mono-tabular font-medium">
+                <span className="font-mono-tabular font-medium text-[#0F172A] dark:text-[#F8FAFC]">
                   {selectedParams.gainDb > 0
                     ? `+${selectedParams.gainDb}`
                     : selectedParams.gainDb}{' '}
@@ -864,18 +864,18 @@ export const DifferentSoundsStudio: React.FC<DifferentSoundsStudioProps> = ({
                   updateSelectedParam('gainDb', Number(e.target.value))
                 }
                 aria-label="Output level in decibels"
-                className="w-full accent-[#D85A34] cursor-pointer"
+                className="w-full accent-[#2563EB] cursor-pointer"
               />
             </div>
           </div>
 
           {/* Export Actions for Production Repo */}
-          <div className="pt-4 border-t border-black/[0.06] dark:border-white/[0.08] grid grid-cols-2 gap-2.5">
+          <div className="pt-4 border-t border-[#E5E7EB] dark:border-white/[0.08] grid grid-cols-2 gap-2.5">
             <button
               type="button"
               onClick={handleDownloadWav}
               disabled={exportingWav}
-              className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 min-h-[40px] rounded-lg bg-[#1E2226] dark:bg-white text-white dark:text-[#0B0C0F] text-xs font-semibold hover:opacity-90 transition-opacity whitespace-nowrap disabled:opacity-60"
+              className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 min-h-[40px] rounded-lg bg-[#0F172A] dark:bg-white text-white dark:text-[#0F172A] text-xs font-semibold hover:opacity-90 transition-opacity whitespace-nowrap disabled:opacity-60"
             >
               <Download className="w-3.5 h-3.5" />
               <span>{exportingWav ? 'Rendering...' : 'Download .wav'}</span>
@@ -884,7 +884,7 @@ export const DifferentSoundsStudio: React.FC<DifferentSoundsStudioProps> = ({
             <button
               type="button"
               onClick={handleCopySpec}
-              className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 min-h-[40px] rounded-lg border border-black/10 dark:border-white/12 text-xs font-semibold hover:bg-black/[0.03] dark:hover:bg-white/[0.05] transition-colors whitespace-nowrap"
+              className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 min-h-[40px] rounded-lg border border-[#E5E7EB] dark:border-white/[0.12] text-xs font-semibold text-[#0F172A] dark:text-[#F8FAFC] hover:bg-[#F3F4F6] dark:hover:bg-white/[0.05] transition-colors whitespace-nowrap"
             >
               {copiedId === selectedPreset.id ? (
                 <>

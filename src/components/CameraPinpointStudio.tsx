@@ -171,14 +171,14 @@ export const CameraPinpointStudio: React.FC<CameraPinpointStudioProps> = ({
       : 3;
 
   return (
-    <main className="max-w-6xl mx-auto px-6 py-7 space-y-5">
+    <main className="max-w-6xl mx-auto px-6 py-8 space-y-6">
       {/* Header */}
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-xs font-medium text-[#C24822] dark:text-[#E86A42]">
-            macOS Sandbox · Camera Optical Lock & In-Line Pinpoint
+          <p className="text-xs font-medium text-[#2563EB] dark:text-[#60A5FA]">
+            Camera Vision · Optical Lock &amp; In-Line Pinpoint
           </p>
-          <h1 className="mt-1 font-display text-2xl sm:text-3xl font-semibold tracking-tight text-balance">
+          <h1 className="mt-1 font-display text-2xl sm:text-3xl font-semibold tracking-tight text-[#0F172A] dark:text-[#F8FAFC] text-balance">
             Frame the page, scan once, pinpoint the exact slipped line.
           </h1>
         </div>
@@ -189,17 +189,17 @@ export const CameraPinpointStudio: React.FC<CameraPinpointStudioProps> = ({
             onClick={() => setSlowMo((s) => !s)}
             className={`px-3 py-2 min-h-[40px] rounded-lg border text-xs font-mono-tabular font-medium transition-colors whitespace-nowrap shrink-0 ${
               slowMo
-                ? 'border-[#D85A34] bg-[#D85A34]/10 text-[#C24822] dark:text-[#E86A42]'
-                : 'border-black/10 dark:border-white/12 hover:bg-black/[0.03] dark:hover:bg-white/[0.05]'
+                ? 'border-[#2563EB] bg-[#2563EB]/10 text-[#2563EB] dark:text-[#60A5FA]'
+                : 'border-[#E5E7EB] dark:border-white/[0.12] bg-white dark:bg-[#11141C] text-[#475569] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-white'
             }`}
           >
-            {slowMo ? '0.45x Slow-Mo' : '1.0x Realtime'}
+            {slowMo ? '0.45× Slow-Mo' : '1.0× Realtime'}
           </button>
 
           <button
             type="button"
             onClick={onToggleSound}
-            className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[40px] rounded-lg border border-black/10 dark:border-white/12 text-xs font-medium hover:bg-black/[0.03] dark:hover:bg-white/[0.05] transition-colors whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[40px] rounded-lg border border-[#E5E7EB] dark:border-white/[0.12] bg-white dark:bg-[#11141C] text-xs font-medium text-[#0F172A] dark:text-[#F8FAFC] hover:bg-[#F8FAFC] dark:hover:bg-white/[0.05] transition-colors whitespace-nowrap shrink-0"
           >
             {soundEnabled ? (
               <Volume2 className="w-3.5 h-3.5" />
@@ -212,7 +212,7 @@ export const CameraPinpointStudio: React.FC<CameraPinpointStudioProps> = ({
           <button
             type="button"
             onClick={handleRunScan}
-            className="inline-flex items-center gap-1.5 px-4 py-2 min-h-[40px] rounded-lg bg-[#C24822] hover:bg-[#AE3F1C] text-white text-xs font-semibold transition-colors whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1.5 px-4 py-2 min-h-[40px] rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-semibold transition-colors whitespace-nowrap shrink-0"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             <span>Trigger Optical Lock</span>
@@ -220,132 +220,118 @@ export const CameraPinpointStudio: React.FC<CameraPinpointStudioProps> = ({
         </div>
       </div>
 
-      {/* Simulated macOS Desktop Frame */}
-      <div className="rounded-2xl border border-black/[0.1] dark:border-white/[0.12] bg-[#ECECE7] dark:bg-[#08090C] overflow-hidden shadow-[0_24px_60px_rgba(0,0,0,0.08)] dark:shadow-[0_24px_60px_rgba(0,0,0,0.45)]">
-        {/* Subtle macOS Top Menu Bar */}
-        <div className="h-7 px-4 bg-white/75 dark:bg-[#111319]/85 backdrop-blur-md border-b border-black/[0.06] dark:border-white/[0.07] flex items-center justify-between text-[11px] text-[#4A5058] dark:text-[#9CA3AF]">
-          <div className="flex items-center gap-4">
-            <span className="font-semibold text-[#1E2226] dark:text-white">
-              Classmate
-            </span>
-            <span className="hidden sm:inline">Camera</span>
-            <span className="hidden sm:inline">Guardrails</span>
-            <span className="hidden sm:inline">Window</span>
+      {/* Single-Elevation Kolly macOS App Window */}
+      <div className="relative rounded-2xl border border-[#E5E7EB] dark:border-white/[0.1] bg-white dark:bg-[#11141C] shadow-[0_14px_40px_-16px_rgba(15,23,42,0.08)] dark:shadow-[0_24px_60px_-20px_rgba(0,0,0,0.6)] overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="h-[2px] w-full bg-gradient-to-r from-[#2563EB] via-[#6366F1] to-[#64748B]"
+        />
+        {/* Native macOS Titlebar */}
+        <div className="h-12 px-4 border-b border-[#E5E7EB] dark:border-white/[0.08] bg-[#F9FAFB] dark:bg-[#161A24] flex items-center justify-between gap-4">
+          {/* macOS Traffic Lights */}
+          <div className="flex items-center gap-2 shrink-0" aria-hidden="true">
+            <span className="w-3 h-3 rounded-full bg-[#FF5F57] border border-black/10" />
+            <span className="w-3 h-3 rounded-full bg-[#FEBC2E] border border-black/10" />
+            <span className="w-3 h-3 rounded-full bg-[#28C840] border border-black/10" />
           </div>
-          <span className="font-mono-tabular">Continuity Desk Camera</span>
+
+          <span className="text-xs font-medium text-[#64748B] dark:text-[#94A3B8] truncate">
+            {worksheet.subject} · {worksheet.title}
+          </span>
+
+          <div className="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={handleToggleLiveCamera}
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md border border-[#E5E7EB] dark:border-white/[0.12] bg-white dark:bg-[#11141C] text-[11px] font-medium text-[#0F172A] dark:text-[#F8FAFC] hover:bg-[#F8FAFC] dark:hover:bg-white/[0.06] transition-colors whitespace-nowrap"
+            >
+              {liveCamera ? (
+                <>
+                  <VideoOff className="w-3 h-3" />
+                  <span>Desk Sheet</span>
+                </>
+              ) : (
+                <>
+                  <Camera className="w-3 h-3" />
+                  <span>Mac Camera</span>
+                </>
+              )}
+            </button>
+
+            <button
+              type="button"
+              onClick={handleRunScan}
+              className="px-3 py-1.5 rounded-md bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-[11px] font-semibold transition-colors whitespace-nowrap"
+            >
+              Scan Line
+            </button>
+          </div>
         </div>
 
-        {/* Centered macOS App Window */}
-        <div className="p-4 sm:p-7">
-          <div className="rounded-2xl border border-black/[0.12] dark:border-white/[0.14] bg-white dark:bg-[#141720] shadow-[0_20px_50px_rgba(0,0,0,0.14)] dark:shadow-[0_22px_56px_rgba(0,0,0,0.65)] overflow-hidden">
-            {/* Native macOS Titlebar */}
-            <div className="h-12 px-4 border-b border-black/[0.07] dark:border-white/[0.08] bg-[#F8F8F6] dark:bg-[#171B25] flex items-center justify-between gap-4">
-              {/* macOS Traffic Lights */}
-              <div className="flex items-center gap-2 shrink-0" aria-hidden="true">
-                <span className="w-3 h-3 rounded-full bg-[#FF5F57] border border-black/10" />
-                <span className="w-3 h-3 rounded-full bg-[#FEBC2E] border border-black/10" />
-                <span className="w-3 h-3 rounded-full bg-[#28C840] border border-black/10" />
-              </div>
-
-              <span className="text-xs font-medium text-[#4A5058] dark:text-[#B3B9C4] truncate">
-                {worksheet.subject} · {worksheet.title}
-              </span>
-
-              <div className="flex items-center gap-2 shrink-0">
-                <button
-                  type="button"
-                  onClick={handleToggleLiveCamera}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md border border-black/10 dark:border-white/12 bg-white dark:bg-[#1E2330] text-[11px] font-medium hover:bg-black/[0.03] dark:hover:bg-white/[0.06] transition-colors whitespace-nowrap"
-                >
-                  {liveCamera ? (
-                    <>
-                      <VideoOff className="w-3 h-3" />
-                      <span>Desk Sheet</span>
-                    </>
-                  ) : (
-                    <>
-                      <Camera className="w-3 h-3" />
-                      <span>Mac Camera</span>
-                    </>
-                  )}
-                </button>
-
-                <button
-                  type="button"
-                  onClick={handleRunScan}
-                  className="px-3 py-1.5 rounded-md bg-[#C24822] hover:bg-[#AE3F1C] text-white text-[11px] font-semibold transition-colors whitespace-nowrap"
-                >
-                  Scan Line
-                </button>
-              </div>
+        {/* macOS App Body: Clean Sidebar + Optical Lock Stage */}
+        <div className="grid grid-cols-1 lg:grid-cols-12">
+          <aside className="lg:col-span-3 border-b lg:border-b-0 lg:border-r border-[#E5E7EB] dark:border-white/[0.08] bg-[#F9FAFB] dark:bg-[#0E1118] p-3.5 space-y-3">
+            <p className="px-2 text-[11px] font-medium text-[#64748B] dark:text-[#94A3B8]">
+              Captured Pages
+            </p>
+            <div className="space-y-1">
+              {OPTICAL_WORKSHEETS.map((sheet) => {
+                const active = sheet.id === worksheet.id;
+                return (
+                  <button
+                    key={sheet.id}
+                    type="button"
+                    onClick={() => handleSelectWorksheet(sheet.id)}
+                    className={`w-full text-left px-2.5 py-2 rounded-lg transition-colors border ${
+                      active
+                        ? 'bg-white dark:bg-white/[0.07] border-[#E5E7EB] dark:border-white/[0.1] text-[#0F172A] dark:text-white'
+                        : 'border-transparent text-[#64748B] dark:text-[#94A3B8] hover:bg-black/[0.03] dark:hover:bg-white/[0.04]'
+                    }`}
+                  >
+                    <span className="block text-[11px] font-medium text-[#2563EB] dark:text-[#60A5FA]">
+                      {sheet.subject}
+                    </span>
+                    <span className="block text-xs font-medium truncate">
+                      {sheet.title}
+                    </span>
+                  </button>
+                );
+              })}
             </div>
 
-            {/* macOS App Body: Frosted Sidebar + Optical Lock Stage */}
-            <div className="grid grid-cols-1 lg:grid-cols-12">
-              <aside className="lg:col-span-3 border-b lg:border-b-0 lg:border-r border-black/[0.07] dark:border-white/[0.08] bg-[#F7F7F5] dark:bg-[#11141C] p-3.5 space-y-3">
-                <p className="px-2 text-[11px] font-medium text-[#7A8088] dark:text-[#8E95A2]">
-                  Captured Pages
-                </p>
-                <div className="space-y-1">
-                  {OPTICAL_WORKSHEETS.map((sheet) => {
-                    const active = sheet.id === worksheet.id;
-                    return (
-                      <button
-                        key={sheet.id}
-                        type="button"
-                        onClick={() => handleSelectWorksheet(sheet.id)}
-                        className={`w-full text-left px-2.5 py-2 rounded-lg transition-colors ${
-                          active
-                            ? 'bg-black/[0.06] dark:bg-white/[0.08] text-[#1E2226] dark:text-white'
-                            : 'text-[#5B626B] dark:text-[#9CA3AF] hover:bg-black/[0.03] dark:hover:bg-white/[0.04]'
-                        }`}
-                      >
-                        <span className="block text-[11px] font-medium text-[#C24822] dark:text-[#E86A42]">
-                          {sheet.subject}
-                        </span>
-                        <span className="block text-xs font-medium truncate">
-                          {sheet.title}
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
-
-                <div className="pt-3 border-t border-black/[0.06] dark:border-white/[0.07] px-2">
-                  <p className="text-[11px] text-[#7A8088] dark:text-[#8E95A2]">
-                    Problem Goal
-                  </p>
-                  <p className="mt-1 text-xs text-[#1E2226] dark:text-[#E5E7EB] leading-relaxed">
-                    {worksheet.promptQuestion}
-                  </p>
-                </div>
-              </aside>
-
-              <div className="lg:col-span-9 p-4 sm:p-6 space-y-3">
-                {cameraError && (
-                  <p className="text-xs text-[#7A8088] dark:text-[#8E95A2]">
-                    {cameraError}
-                  </p>
-                )}
-
-                <CameraOpticalLockStage
-                  worksheet={worksheet}
-                  timeMs={timeMs}
-                  darkMode={darkMode}
-                  liveVideoRef={videoRef}
-                  liveCameraActive={liveCamera}
-                  onClickStage={handleRunScan}
-                  hintRevealed={hintRevealed}
-                  onRequestHint={() => setHintRevealed(true)}
-                />
-              </div>
+            <div className="pt-3 border-t border-[#E5E7EB] dark:border-white/[0.07] px-2">
+              <p className="text-[11px] text-[#64748B] dark:text-[#94A3B8]">
+                Problem Goal
+              </p>
+              <p className="mt-1 text-xs text-[#0F172A] dark:text-[#E2E8F0] leading-relaxed">
+                {worksheet.promptQuestion}
+              </p>
             </div>
+          </aside>
+
+          <div className="lg:col-span-9 p-4 sm:p-6 space-y-3 bg-white dark:bg-[#11141C]">
+            {cameraError && (
+              <p className="text-xs text-[#64748B] dark:text-[#94A3B8]">
+                {cameraError}
+              </p>
+            )}
+
+            <CameraOpticalLockStage
+              worksheet={worksheet}
+              timeMs={timeMs}
+              darkMode={darkMode}
+              liveVideoRef={videoRef}
+              liveCameraActive={liveCamera}
+              onClickStage={handleRunScan}
+              hintRevealed={hintRevealed}
+              onRequestHint={() => setHintRevealed(true)}
+            />
           </div>
         </div>
       </div>
 
       {/* Sandbox Approval Scrubber & Phase Inspector */}
-      <div className="rounded-xl border border-black/[0.08] dark:border-white/[0.09] bg-white dark:bg-[#12151C] p-4 sm:p-5 space-y-4">
+      <div className="rounded-2xl border border-[#E5E7EB] dark:border-white/[0.09] bg-white dark:bg-[#11141C] p-4 sm:p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2">
             <button
@@ -361,7 +347,7 @@ export const CameraPinpointStudio: React.FC<CameraPinpointStudioProps> = ({
                   }
                 }
               }}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[38px] rounded-lg bg-[#1E2226] dark:bg-white text-white dark:text-[#0B0C0F] text-xs font-semibold hover:opacity-90 transition-opacity whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[38px] rounded-lg bg-[#0F172A] dark:bg-white text-white dark:text-[#0F172A] text-xs font-semibold hover:opacity-90 transition-opacity whitespace-nowrap"
             >
               {isPlaying ? (
                 <>
@@ -376,12 +362,12 @@ export const CameraPinpointStudio: React.FC<CameraPinpointStudioProps> = ({
               )}
             </button>
 
-            <span className="font-mono-tabular text-xs text-[#5B626B] dark:text-[#9CA3AF]">
+            <span className="font-mono-tabular text-xs text-[#64748B] dark:text-[#94A3B8]">
               {(timeMs / 1000).toFixed(2)}s / {(CAMERA_LOCK_DURATION_MS / 1000).toFixed(2)}s
             </span>
           </div>
 
-          <div className="flex flex-wrap items-center gap-1 p-1 rounded-lg bg-black/[0.04] dark:bg-white/[0.06]">
+          <div className="flex flex-wrap items-center gap-1 p-1 rounded-lg border border-[#E5E7EB] dark:border-white/[0.08] bg-[#F3F4F6] dark:bg-white/[0.05]">
             {CAMERA_PHASES.map((ph, idx) => {
               const active = activePhaseIndex === idx;
               return (
@@ -394,8 +380,8 @@ export const CameraPinpointStudio: React.FC<CameraPinpointStudioProps> = ({
                   }}
                   className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors whitespace-nowrap ${
                     active
-                      ? 'bg-white dark:bg-[#1E2430] text-[#1E2226] dark:text-white shadow-sm'
-                      : 'text-[#5B626B] dark:text-[#9CA3AF]'
+                      ? 'bg-white dark:bg-[#1A1F2C] text-[#0F172A] dark:text-white shadow-sm'
+                      : 'text-[#64748B] dark:text-[#94A3B8]'
                   }`}
                 >
                   {ph.label}
@@ -416,7 +402,7 @@ export const CameraPinpointStudio: React.FC<CameraPinpointStudioProps> = ({
             setTimeMs(Number(e.target.value));
           }}
           aria-label="Camera optical lock timeline scrubber"
-          className="w-full accent-[#D85A34] cursor-pointer"
+          className="w-full accent-[#2563EB] cursor-pointer"
         />
       </div>
     </main>

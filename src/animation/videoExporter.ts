@@ -122,20 +122,71 @@ export async function exportLaunchVideo(options: ExportOptions): Promise<Blob> {
         ctx.scale(frame.stageScale, frame.stageScale);
         ctx.translate(-200, -130);
 
-        drawSpline(ctx, frame.leftCradle, ink, frame.strokeWidth, frame.inkOpacity);
-        drawSpline(ctx, frame.centerSweep, ink, frame.strokeWidth, frame.inkOpacity);
-        drawSpline(ctx, frame.rightCorner, ink, frame.strokeWidth, frame.inkOpacity);
+        if (frame.voiceRippleOpacity > 0.01) {
+          ctx.save();
+          ctx.strokeStyle = terracotta;
+          ctx.lineWidth = 1.85;
+          ctx.globalAlpha =
+            frame.voiceRippleOpacity * (1 - frame.voiceRippleProgress) * 0.78;
+          ctx.beginPath();
+          ctx.arc(
+            frame.dotPos.x,
+            frame.dotPos.y,
+            8 + frame.voiceRippleProgress * 56,
+            0,
+            Math.PI * 2
+          );
+          ctx.stroke();
+
+          if (frame.voiceRippleProgress > 0.08) {
+            ctx.lineWidth = 1.1;
+            ctx.globalAlpha =
+              frame.voiceRippleOpacity * (1 - frame.voiceRippleProgress) * 0.46;
+            ctx.beginPath();
+            ctx.arc(
+              frame.dotPos.x,
+              frame.dotPos.y,
+              6 + Math.max(0, frame.voiceRippleProgress - 0.08) * 38,
+              0,
+              Math.PI * 2
+            );
+            ctx.stroke();
+          }
+          ctx.restore();
+        }
+
+        drawSpline(
+          ctx,
+          frame.leftCradle,
+          ink,
+          frame.strokeWidth,
+          frame.leftCradleOpacity
+        );
+        drawSpline(
+          ctx,
+          frame.centerSweep,
+          ink,
+          frame.strokeWidth,
+          frame.centerSweepOpacity
+        );
+        drawSpline(
+          ctx,
+          frame.rightCorner,
+          ink,
+          frame.strokeWidth,
+          frame.rightCornerOpacity
+        );
         drawSpline(
           ctx,
           frame.wakeArc,
           terracotta,
           frame.strokeWidth,
-          frame.terracottaOpacity
+          frame.wakeArcOpacity
         );
 
-        if (frame.terracottaOpacity > 0.01) {
+        if (frame.dotOpacity > 0.01 && frame.dotRadius > 0.05) {
           ctx.save();
-          ctx.globalAlpha = frame.terracottaOpacity;
+          ctx.globalAlpha = frame.dotOpacity;
           ctx.fillStyle = terracotta;
           ctx.beginPath();
           ctx.arc(frame.dotPos.x, frame.dotPos.y, frame.dotRadius, 0, Math.PI * 2);
@@ -146,13 +197,13 @@ export async function exportLaunchVideo(options: ExportOptions): Promise<Blob> {
         if (frame.finalPulseProgress > 0 && frame.finalPulseProgress < 1) {
           ctx.save();
           ctx.strokeStyle = terracotta;
-          ctx.lineWidth = 1.4;
-          ctx.globalAlpha = (1 - frame.finalPulseProgress) * 0.35;
+          ctx.lineWidth = 1.35;
+          ctx.globalAlpha = Math.pow(1 - frame.finalPulseProgress, 1.5) * 0.48;
           ctx.beginPath();
           ctx.arc(
             200,
             130,
-            64 + frame.finalPulseProgress * 32,
+            58 + frame.finalPulseProgress * 46,
             0,
             Math.PI * 2
           );

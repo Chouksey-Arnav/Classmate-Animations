@@ -117,39 +117,39 @@ export const WakePresenceStudio: React.FC<WakePresenceStudioProps> = ({
   };
 
   return (
-    <main className="max-w-7xl mx-auto px-6 py-6 space-y-5">
+    <main className="max-w-6xl mx-auto px-6 py-8 sm:py-10 space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-xs font-medium text-[#C24822] dark:text-[#E86A42]">
+          <p className="text-xs font-medium text-[#2563EB] dark:text-[#60A5FA]">
             Active Presence · “Hey, Classmate”
           </p>
-          <h1 className="mt-1 font-display text-2xl sm:text-3xl font-semibold tracking-tight text-balance">
-            Sleek, compact, and anchored wherever you want it.
+          <h1 className="mt-1 font-display text-2xl sm:text-3xl font-semibold tracking-tight text-[#0F172A] dark:text-[#F8FAFC] text-balance">
+            Sleek, compact, and anchored wherever you work.
           </h1>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
             onClick={() => setSlowMo((s) => !s)}
-            className={`px-3 py-2 min-h-[40px] rounded-lg border text-xs font-mono-tabular font-medium transition-colors whitespace-nowrap shrink-0 ${
+            className={`px-3 py-2 min-h-[38px] rounded-lg border text-xs font-mono-tabular font-medium transition-colors whitespace-nowrap shrink-0 ${
               slowMo
-                ? 'border-[#D85A34] bg-[#D85A34]/10 text-[#C24822] dark:text-[#E86A42]'
-                : 'border-black/10 dark:border-white/12 hover:bg-black/[0.03] dark:hover:bg-white/[0.05]'
+                ? 'border-[#2563EB] bg-[#2563EB]/10 text-[#2563EB] dark:text-[#60A5FA]'
+                : 'border-[#E5E7EB] dark:border-white/[0.12] bg-white dark:bg-[#11141C] text-[#475569] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-white'
             }`}
           >
-            {slowMo ? '0.5x Dissolve' : '1.0x Realtime'}
+            {slowMo ? '0.5× Dissolve' : '1.0× Realtime'}
           </button>
 
           <button
             type="button"
             onClick={onToggleSound}
-            className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[40px] rounded-lg border border-black/10 dark:border-white/12 text-xs font-medium hover:bg-black/[0.03] dark:hover:bg-white/[0.05] transition-colors whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[38px] rounded-lg border border-[#E5E7EB] dark:border-white/[0.12] bg-white dark:bg-[#11141C] text-xs font-medium text-[#0F172A] dark:text-[#F8FAFC] hover:bg-[#F3F4F6] dark:hover:bg-white/[0.05] transition-colors whitespace-nowrap shrink-0"
           >
             {soundEnabled ? (
-              <Volume2 className="w-3.5 h-3.5" />
+              <Volume2 className="w-3.5 h-3.5 text-[#2563EB] dark:text-[#60A5FA]" />
             ) : (
-              <VolumeX className="w-3.5 h-3.5" />
+              <VolumeX className="w-3.5 h-3.5 text-[#64748B]" />
             )}
             <span>{soundEnabled ? 'Chime On' : 'Chime Off'}</span>
           </button>
@@ -157,7 +157,7 @@ export const WakePresenceStudio: React.FC<WakePresenceStudioProps> = ({
           <button
             type="button"
             onClick={handleTrigger}
-            className="inline-flex items-center gap-2 px-4 py-2 min-h-[40px] rounded-lg bg-[#C24822] hover:bg-[#AE3F1C] text-white text-xs font-semibold transition-colors whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-2 px-4 py-2 min-h-[38px] rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-semibold shadow-sm transition-colors whitespace-nowrap shrink-0"
           >
             <Mic className="w-3.5 h-3.5" />
             <span>
@@ -170,19 +170,19 @@ export const WakePresenceStudio: React.FC<WakePresenceStudioProps> = ({
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
         {/* Left Controls */}
-        <div className="lg:col-span-4 rounded-xl border border-black/[0.08] dark:border-white/[0.09] bg-white dark:bg-[#12151C] p-5 space-y-5">
+        <div className="lg:col-span-4 rounded-2xl border border-[#E5E7EB] dark:border-white/[0.09] bg-white dark:bg-[#11141C] p-5 space-y-5 shadow-[0_14px_40px_-16px_rgba(15,23,42,0.06)] dark:shadow-none">
           {/* 6-Anchor Visual Screen Map */}
           <div className="space-y-2.5">
             <div className="flex items-center justify-between">
-              <p className="text-xs font-medium text-[#7A8088] dark:text-[#8E95A2]">
+              <p className="text-xs font-medium text-[#64748B] dark:text-[#94A3B8]">
                 Screen Position
               </p>
-              <span className="text-xs font-medium text-[#C24822] dark:text-[#E86A42]">
+              <span className="text-xs font-medium text-[#2563EB] dark:text-[#60A5FA]">
                 {PLACEMENT_OPTIONS.find((p) => p.id === settings.placement)?.label}
               </span>
             </div>
 
-            <div className="rounded-xl border border-black/[0.08] dark:border-white/[0.1] bg-[#F6F6F3] dark:bg-[#0B0C0F] p-2.5">
+            <div className="rounded-xl border border-[#E5E7EB] dark:border-white/[0.08] bg-[#F9FAFB] dark:bg-[#0B0E15] p-2.5">
               <div className="grid grid-cols-3 grid-rows-2 gap-2 h-24">
                 {PLACEMENT_OPTIONS.map((opt) => {
                   const active = settings.placement === opt.id;
@@ -207,8 +207,8 @@ export const WakePresenceStudio: React.FC<WakePresenceStudioProps> = ({
                           : 'justify-center'
                       } ${
                         active
-                          ? 'border-[#D85A34] bg-[#D85A34]/[0.08]'
-                          : 'border-black/[0.06] dark:border-white/[0.06] hover:bg-black/[0.03] dark:hover:bg-white/[0.04]'
+                          ? 'border-[#2563EB] bg-[#2563EB]/[0.08] dark:border-[#3B82F6] dark:bg-[#3B82F6]/[0.12]'
+                          : 'border-[#E5E7EB] dark:border-white/[0.06] bg-white dark:bg-[#11141C] hover:border-[#2563EB]/40'
                       }`}
                     >
                       <span
@@ -216,8 +216,8 @@ export const WakePresenceStudio: React.FC<WakePresenceStudioProps> = ({
                           opt.id.endsWith('center') ? 'w-7' : 'w-4'
                         } ${
                           active
-                            ? 'bg-[#D85A34] dark:bg-[#E86A42]'
-                            : 'bg-black/20 dark:bg-white/25'
+                            ? 'bg-[#2563EB] dark:bg-[#60A5FA]'
+                            : 'bg-[#CBD5E1] dark:bg-white/20'
                         }`}
                       />
                     </button>
@@ -225,17 +225,17 @@ export const WakePresenceStudio: React.FC<WakePresenceStudioProps> = ({
                 })}
               </div>
             </div>
-            <p className="text-[11px] text-[#7A8088] dark:text-[#8E95A2]">
+            <p className="text-[11px] text-[#64748B] dark:text-[#94A3B8]">
               Pick any corner or edge so Classmate stays clear of your work.
             </p>
           </div>
 
           {/* Idle Footprint */}
-          <div className="space-y-2 pt-3 border-t border-black/[0.06] dark:border-white/[0.08]">
-            <p className="text-xs font-medium text-[#7A8088] dark:text-[#8E95A2]">
+          <div className="space-y-2 pt-3 border-t border-[#E5E7EB] dark:border-white/[0.08]">
+            <p className="text-xs font-medium text-[#64748B] dark:text-[#94A3B8]">
               Resting Footprint
             </p>
-            <div className="grid grid-cols-2 gap-1.5 p-1 rounded-lg bg-black/[0.04] dark:bg-white/[0.06]">
+            <div className="grid grid-cols-2 gap-1 p-1 rounded-lg border border-[#E5E7EB] dark:border-white/[0.08] bg-[#F3F4F6] dark:bg-white/[0.05]">
               {(
                 [
                   { id: 'minimal' as WakeIdleStyle, label: 'Minimal Mark' },
@@ -250,8 +250,8 @@ export const WakePresenceStudio: React.FC<WakePresenceStudioProps> = ({
                   }
                   className={`py-2 px-3 rounded-md text-xs font-medium transition-colors whitespace-nowrap ${
                     settings.idleStyle === opt.id
-                      ? 'bg-white dark:bg-[#1E2430] text-[#1E2226] dark:text-white shadow-sm'
-                      : 'text-[#5B626B] dark:text-[#9CA3AF]'
+                      ? 'bg-white dark:bg-[#1A1F2C] text-[#0F172A] dark:text-white shadow-sm'
+                      : 'text-[#475569] dark:text-[#94A3B8]'
                   }`}
                 >
                   {opt.label}
@@ -261,16 +261,16 @@ export const WakePresenceStudio: React.FC<WakePresenceStudioProps> = ({
           </div>
 
           {/* Mac Keyboard Shortcut */}
-          <div className="space-y-2 pt-3 border-t border-black/[0.06] dark:border-white/[0.08]">
+          <div className="space-y-2 pt-3 border-t border-[#E5E7EB] dark:border-white/[0.08]">
             <div className="flex items-center justify-between">
-              <p className="text-xs font-medium text-[#7A8088] dark:text-[#8E95A2]">
+              <p className="text-xs font-medium text-[#64748B] dark:text-[#94A3B8]">
                 Mac Keybind
               </p>
-              <span className="text-[11px] font-mono-tabular text-[#C24822] dark:text-[#E86A42]">
+              <span className="text-[11px] font-mono-tabular font-medium text-[#2563EB] dark:text-[#60A5FA]">
                 Conflict-free
               </span>
             </div>
-            <div className="grid grid-cols-3 gap-1.5 p-1 rounded-lg bg-black/[0.04] dark:bg-white/[0.06]">
+            <div className="grid grid-cols-3 gap-1 p-1 rounded-lg border border-[#E5E7EB] dark:border-white/[0.08] bg-[#F3F4F6] dark:bg-white/[0.05]">
               {MAC_KEYBINDS.map((kb) => {
                 const active = (settings.keybind ?? 'opt-shift-space') === kb.id;
                 return (
@@ -285,8 +285,8 @@ export const WakePresenceStudio: React.FC<WakePresenceStudioProps> = ({
                     }
                     className={`py-2 px-2 rounded-md font-mono-tabular text-[11px] font-medium transition-colors whitespace-nowrap ${
                       active
-                        ? 'bg-white dark:bg-[#1E2430] text-[#1E2226] dark:text-white shadow-sm'
-                        : 'text-[#5B626B] dark:text-[#9CA3AF]'
+                        ? 'bg-white dark:bg-[#1A1F2C] text-[#0F172A] dark:text-white shadow-sm'
+                        : 'text-[#475569] dark:text-[#94A3B8]'
                     }`}
                   >
                     {kb.label}
@@ -294,7 +294,7 @@ export const WakePresenceStudio: React.FC<WakePresenceStudioProps> = ({
                 );
               })}
             </div>
-            <p className="text-[11px] text-[#7A8088] dark:text-[#8E95A2]">
+            <p className="text-[11px] text-[#64748B] dark:text-[#94A3B8]">
               {
                 MAC_KEYBINDS.find(
                   (k) => k.id === (settings.keybind ?? 'opt-shift-space')
@@ -304,11 +304,11 @@ export const WakePresenceStudio: React.FC<WakePresenceStudioProps> = ({
           </div>
 
           {/* Voice Reactivity */}
-          <div className="space-y-2 pt-3 border-t border-black/[0.06] dark:border-white/[0.08]">
-            <p className="text-xs font-medium text-[#7A8088] dark:text-[#8E95A2]">
+          <div className="space-y-2 pt-3 border-t border-[#E5E7EB] dark:border-white/[0.08]">
+            <p className="text-xs font-medium text-[#64748B] dark:text-[#94A3B8]">
               Voice Wave Input
             </p>
-            <div className="grid grid-cols-2 gap-1.5 p-1 rounded-lg bg-black/[0.04] dark:bg-white/[0.06]">
+            <div className="grid grid-cols-2 gap-1 p-1 rounded-lg border border-[#E5E7EB] dark:border-white/[0.08] bg-[#F3F4F6] dark:bg-white/[0.05]">
               {(
                 [
                   { id: 'simulated' as WakeAudioMode, label: 'Simulated' },
@@ -323,8 +323,8 @@ export const WakePresenceStudio: React.FC<WakePresenceStudioProps> = ({
                   }
                   className={`py-2 px-3 rounded-md text-xs font-medium transition-colors whitespace-nowrap ${
                     settings.audioMode === opt.id
-                      ? 'bg-white dark:bg-[#1E2430] text-[#1E2226] dark:text-white shadow-sm'
-                      : 'text-[#5B626B] dark:text-[#9CA3AF]'
+                      ? 'bg-white dark:bg-[#1A1F2C] text-[#0F172A] dark:text-white shadow-sm'
+                      : 'text-[#475569] dark:text-[#94A3B8]'
                   }`}
                 >
                   {opt.label}
@@ -334,12 +334,12 @@ export const WakePresenceStudio: React.FC<WakePresenceStudioProps> = ({
           </div>
 
           {/* Phase Inspector */}
-          <div className="space-y-2 pt-3 border-t border-black/[0.06] dark:border-white/[0.08]">
+          <div className="space-y-2 pt-3 border-t border-[#E5E7EB] dark:border-white/[0.08]">
             <div className="flex items-center justify-between">
-              <p className="text-xs font-medium text-[#7A8088] dark:text-[#8E95A2]">
+              <p className="text-xs font-medium text-[#64748B] dark:text-[#94A3B8]">
                 Inspect State
               </p>
-              <span className="text-xs font-mono-tabular text-[#C24822] dark:text-[#E86A42]">
+              <span className="text-xs font-mono-tabular font-medium text-[#2563EB] dark:text-[#60A5FA]">
                 {forcedPhase ?? livePhase}
               </span>
             </div>
@@ -360,8 +360,8 @@ export const WakePresenceStudio: React.FC<WakePresenceStudioProps> = ({
                     onClick={() => setForcedPhase(item.id)}
                     className={`py-2 px-3 min-h-[38px] rounded-lg border text-xs font-medium transition-colors whitespace-nowrap ${
                       active
-                        ? 'border-[#D85A34] bg-[#D85A34]/[0.06] text-[#C24822] dark:text-[#E86A42]'
-                        : 'border-black/[0.08] dark:border-white/[0.09] hover:bg-black/[0.02] dark:hover:bg-white/[0.04]'
+                        ? 'border-[#2563EB] bg-[#2563EB]/[0.08] text-[#2563EB] dark:text-[#60A5FA]'
+                        : 'border-[#E5E7EB] dark:border-white/[0.09] text-[#475569] dark:text-[#94A3B8] hover:border-[#2563EB]/40'
                     }`}
                   >
                     {item.label}
@@ -375,16 +375,16 @@ export const WakePresenceStudio: React.FC<WakePresenceStudioProps> = ({
         {/* Right Simulated Screen Frame */}
         <div className="lg:col-span-8 flex flex-col gap-3">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-1.5 p-1 rounded-lg bg-black/[0.04] dark:bg-white/[0.06]">
+            <div className="flex items-center gap-1 p-1 rounded-lg border border-[#E5E7EB] dark:border-white/[0.08] bg-[#F3F4F6] dark:bg-white/[0.05]">
               {WAKE_SCENARIOS.map((s) => (
                 <button
                   key={s.id}
                   type="button"
                   onClick={() => handleSelectScenario(s)}
-                  className={`px-3 py-1.5 min-h-[36px] rounded-md text-xs font-medium transition-colors whitespace-nowrap ${
+                  className={`px-3 py-1.5 min-h-[34px] rounded-md text-xs font-medium transition-colors whitespace-nowrap ${
                     scenario.id === s.id
-                      ? 'bg-white dark:bg-[#1E2430] text-[#1E2226] dark:text-white shadow-sm'
-                      : 'text-[#5B626B] dark:text-[#9CA3AF]'
+                      ? 'bg-white dark:bg-[#1A1F2C] text-[#0F172A] dark:text-white shadow-sm'
+                      : 'text-[#475569] dark:text-[#94A3B8]'
                   }`}
                 >
                   {s.label}
@@ -392,30 +392,31 @@ export const WakePresenceStudio: React.FC<WakePresenceStudioProps> = ({
               ))}
             </div>
 
-            <span className="text-xs text-[#7A8088] dark:text-[#8E95A2]">
-              Toggle 0.5x Dissolve to watch the mark melt into the voice field
+            <span className="text-xs text-[#64748B] dark:text-[#94A3B8]">
+              Toggle 0.5× Dissolve to inspect the mark-to-field transition
             </span>
           </div>
 
-          <div className="relative flex-1 min-h-[470px] rounded-xl border border-black/[0.1] dark:border-white/[0.12] bg-[#F5F5F2] dark:bg-[#090A0D] overflow-hidden flex flex-col">
-            <div className="px-4 py-2.5 border-b border-black/[0.06] dark:border-white/[0.07] bg-white/80 dark:bg-[#111319]/80 flex items-center justify-between text-xs text-[#7A8088] dark:text-[#8E95A2]">
-              <span>Student Desk · {scenario.course}</span>
-              <span>Non-crowding screen overlay</span>
+          <div className="relative flex-1 min-h-[480px] rounded-2xl border border-[#E5E7EB] dark:border-white/[0.1] bg-[#F9FAFB] dark:bg-[#090B10] shadow-[0_18px_48px_-16px_rgba(15,23,42,0.08)] dark:shadow-none overflow-hidden flex flex-col">
+            <div className="h-[2px] w-full bg-gradient-to-r from-[#2563EB] via-[#6366F1] to-[#64748B]" />
+            <div className="px-4 py-2.5 border-b border-[#E5E7EB] dark:border-white/[0.08] bg-white dark:bg-[#11141C] flex items-center justify-between text-xs text-[#64748B] dark:text-[#94A3B8]">
+              <span>Classmate Workspace · {scenario.course}</span>
+              <span>Non-crowding floating capsule</span>
             </div>
 
             <div className="flex-1 px-6 sm:px-10 py-16 flex items-center justify-center">
-              <div className="w-full max-w-xl rounded-xl border border-black/[0.07] dark:border-white/[0.08] bg-white dark:bg-[#12151C] p-6 sm:p-8 space-y-3.5">
-                <p className="text-xs font-medium text-[#7A8088] dark:text-[#8E95A2]">
+              <div className="w-full max-w-xl rounded-2xl border border-[#E5E7EB] dark:border-white/[0.09] bg-white dark:bg-[#11141C] p-6 sm:p-8 space-y-3.5 shadow-sm">
+                <p className="text-xs font-medium text-[#2563EB] dark:text-[#60A5FA]">
                   {scenario.course}
                 </p>
-                <h2 className="font-display text-xl font-semibold tracking-tight">
+                <h2 className="font-display text-xl font-semibold tracking-tight text-[#0F172A] dark:text-[#F8FAFC]">
                   {scenario.pageTitle}
                 </h2>
                 <div className="space-y-2.5 pt-1">
                   {scenario.pageLines.map((line, i) => (
                     <p
                       key={i}
-                      className="text-sm text-[#4A5058] dark:text-[#B3B9C4] leading-relaxed"
+                      className="text-sm text-[#475569] dark:text-[#94A3B8] leading-relaxed"
                     >
                       {line}
                     </p>

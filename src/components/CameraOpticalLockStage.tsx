@@ -206,8 +206,8 @@ export const CameraOpticalLockStage: React.FC<CameraOpticalLockStageProps> = ({
   const opticalBlur =
     t > 40 && t < 320 ? Math.sin(((t - 40) / 280) * Math.PI) * 1.1 : 0;
 
-  const terracotta = darkMode ? '#E86A42' : '#D85A34';
-  const ink = darkMode ? '#F3F4F6' : '#1E2226';
+  const accent = darkMode ? '#60A5FA' : '#2563EB';
+  const ink = darkMode ? '#F8FAFC' : '#0F172A';
 
   // Position the macOS inline popover neatly below (or above if line 4) the locked line
   const popoverAbove = worksheet.errorLineIndex >= 3;
@@ -215,12 +215,12 @@ export const CameraOpticalLockStage: React.FC<CameraOpticalLockStageProps> = ({
   return (
     <div
       onClick={onClickStage}
-      className={`relative w-full aspect-[16/9] min-h-[280px] rounded-xl overflow-hidden border border-black/[0.08] dark:border-white/[0.1] select-none ${
+      className={`relative w-full aspect-[16/9] min-h-[280px] rounded-xl overflow-hidden border border-[#E5E7EB] dark:border-white/[0.1] select-none ${
         onClickStage ? 'cursor-pointer' : ''
       } ${
         darkMode
-          ? 'bg-[#101218]'
-          : 'bg-[#FCFBF8]'
+          ? 'bg-[#0B0E15]'
+          : 'bg-[#F9FAFB]'
       }`}
     >
       {/* Subtle Paper Ruled Lines (or Live Webcam Background) */}
@@ -239,7 +239,7 @@ export const CameraOpticalLockStage: React.FC<CameraOpticalLockStageProps> = ({
           style={{
             backgroundImage: darkMode
               ? 'linear-gradient(to bottom, transparent 41px, rgba(255,255,255,0.035) 42px)'
-              : 'linear-gradient(to bottom, transparent 41px, rgba(30,34,38,0.045) 42px)',
+              : 'linear-gradient(to bottom, transparent 41px, rgba(15,23,42,0.045) 42px)',
             backgroundSize: '100% 42px',
             backgroundPosition: '0 24px',
           }}
@@ -256,9 +256,9 @@ export const CameraOpticalLockStage: React.FC<CameraOpticalLockStageProps> = ({
       >
         <defs>
           <linearGradient id="scanBeamGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor={terracotta} stopOpacity="0" />
-            <stop offset="85%" stopColor={terracotta} stopOpacity="0.16" />
-            <stop offset="100%" stopColor={terracotta} stopOpacity="0.55" />
+            <stop offset="0%" stopColor={accent} stopOpacity="0" />
+            <stop offset="85%" stopColor={accent} stopOpacity="0.16" />
+            <stop offset="100%" stopColor={accent} stopOpacity="0.55" />
           </linearGradient>
         </defs>
 
@@ -269,7 +269,7 @@ export const CameraOpticalLockStage: React.FC<CameraOpticalLockStageProps> = ({
             y1={0}
             x2={84}
             y2={270}
-            stroke={terracotta}
+            stroke={accent}
             strokeOpacity={0.18}
             strokeWidth={1}
           />
@@ -299,8 +299,8 @@ export const CameraOpticalLockStage: React.FC<CameraOpticalLockStageProps> = ({
                     width={boxW - 8}
                     height={34}
                     rx={6}
-                    fill={terracotta}
-                    opacity={lockT * 0.075}
+                    fill={accent}
+                    opacity={lockT * 0.08}
                   />
                 )}
 
@@ -309,7 +309,7 @@ export const CameraOpticalLockStage: React.FC<CameraOpticalLockStageProps> = ({
                   x={70}
                   y={y + 4}
                   textAnchor="end"
-                  fill={isTarget && lockT > 0.5 ? terracotta : ink}
+                  fill={isTarget && lockT > 0.5 ? accent : ink}
                   opacity={isTarget && lockT > 0.5 ? 0.95 : 0.35}
                   style={{
                     fontFamily: 'var(--font-mono)',
@@ -371,25 +371,25 @@ export const CameraOpticalLockStage: React.FC<CameraOpticalLockStageProps> = ({
               y1={scanY}
               x2={boxX + boxW - 4}
               y2={scanY}
-              stroke={terracotta}
+              stroke={accent}
               strokeWidth={1.5}
               strokeLinecap="round"
             />
           </g>
         )}
 
-        {/* Classmate Logo Viewfinder Brackets (3 corners matching the brand mark!) */}
+        {/* Classmate Viewfinder Brackets (3 corners matching brand geometry) */}
         <g opacity={bracketOpacity} strokeLinecap="round" strokeLinejoin="round" fill="none">
-          {/* Top-Left Terracotta Bracket (Wake Arc heritage) */}
+          {/* Top-Left Cobalt Bracket */}
           <path
             d={`M ${boxX} ${boxY + bracketArm} L ${boxX} ${boxY + 5} Q ${boxX} ${boxY} ${
               boxX + 5
             } ${boxY} L ${boxX + bracketArm} ${boxY}`}
-            stroke={terracotta}
+            stroke={accent}
             strokeWidth={3}
           />
 
-          {/* Top-Right Charcoal Bracket (Right Corner heritage) */}
+          {/* Top-Right Charcoal Bracket */}
           <path
             d={`M ${boxX + boxW - bracketArm} ${boxY} L ${boxX + boxW - 5} ${boxY} Q ${
               boxX + boxW
@@ -398,7 +398,7 @@ export const CameraOpticalLockStage: React.FC<CameraOpticalLockStageProps> = ({
             strokeWidth={3}
           />
 
-          {/* Bottom-Left Charcoal Bracket (Left Cradle heritage) */}
+          {/* Bottom-Left Charcoal Bracket */}
           <path
             d={`M ${boxX} ${boxY + boxH - bracketArm} L ${boxX} ${
               boxY + boxH - 5
@@ -419,7 +419,7 @@ export const CameraOpticalLockStage: React.FC<CameraOpticalLockStageProps> = ({
               y1={underlineY}
               x2={lerp(underlineStartX, underlineEndX, pinpointT)}
               y2={underlineY}
-              stroke={terracotta}
+              stroke={accent}
               strokeWidth={2.4}
               strokeLinecap="round"
             />
@@ -429,7 +429,7 @@ export const CameraOpticalLockStage: React.FC<CameraOpticalLockStageProps> = ({
               cx={lerp(underlineStartX, underlineEndX + 8, pinpointT)}
               cy={underlineY}
               r={3.5 * Math.min(1, pinpointT * 1.4)}
-              fill={terracotta}
+              fill={accent}
             />
 
             {/* Subtle single focus pulse ring on lock */}
@@ -439,7 +439,7 @@ export const CameraOpticalLockStage: React.FC<CameraOpticalLockStageProps> = ({
                 cy={underlineY}
                 r={4 + ((pinpointT - 0.35) / 0.65) * 14}
                 fill="none"
-                stroke={terracotta}
+                stroke={accent}
                 strokeWidth={1.2}
                 opacity={(1 - (pinpointT - 0.35) / 0.65) * 0.55}
               />
@@ -452,7 +452,7 @@ export const CameraOpticalLockStage: React.FC<CameraOpticalLockStageProps> = ({
       {cardT > 0.05 && (
         <div
           onClick={(e) => e.stopPropagation()}
-          className="absolute right-4 z-20 max-w-[300px] rounded-xl bg-[#14161B]/95 text-[#F4F5F7] backdrop-blur-xl border border-white/[0.14] shadow-[0_14px_34px_rgba(0,0,0,0.3)] p-3.5 transition-all duration-200"
+          className="absolute right-4 z-20 max-w-[300px] rounded-xl bg-[#0D1017]/95 text-[#F8FAFC] backdrop-blur-xl border border-white/[0.14] shadow-[0_14px_34px_rgba(0,0,0,0.34)] p-3.5 transition-all duration-200"
           style={{
             top: popoverAbove ? '14px' : undefined,
             bottom: popoverAbove ? undefined : '14px',
@@ -461,7 +461,7 @@ export const CameraOpticalLockStage: React.FC<CameraOpticalLockStageProps> = ({
           }}
         >
           <div className="min-w-0 space-y-1.5">
-            <p className="font-mono-tabular text-[11px] font-medium text-[#E86A42]">
+            <p className="font-mono-tabular text-[11px] font-medium text-[#60A5FA]">
               Line {worksheet.errorLineIndex + 1} · Pinpoint
             </p>
             <p className="text-xs font-medium text-white leading-snug">
@@ -476,7 +476,7 @@ export const CameraOpticalLockStage: React.FC<CameraOpticalLockStageProps> = ({
                 <button
                   type="button"
                   onClick={onRequestHint}
-                  className="text-xs font-medium text-[#E86A42] hover:underline py-0.5"
+                  className="text-xs font-medium text-[#60A5FA] hover:underline py-0.5"
                 >
                   Ask for guided nudge →
                 </button>

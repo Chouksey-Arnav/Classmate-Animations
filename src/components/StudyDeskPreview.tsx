@@ -419,12 +419,12 @@ export const StudyDeskPreview: React.FC<StudyDeskPreviewProps> = ({
   const isTopAnchored = wakeSettings.placement.startsWith('top');
 
   return (
-    <div className="flex flex-col lg:flex-row min-h-[calc(100vh-4rem)] bg-[#FBFBF9] dark:bg-[#0B0C0F]">
+    <div className="flex flex-col lg:flex-row min-h-[calc(100vh-4rem)] bg-[#F9FAFB] dark:bg-[#090B10]">
       {/* Left Sidebar: Notes + 6-Anchor Mini Screen Placement */}
-      <aside className="w-full lg:w-68 shrink-0 border-b lg:border-b-0 lg:border-r border-black/[0.07] dark:border-white/[0.08] p-4 flex flex-col justify-between gap-6">
+      <aside className="w-full lg:w-68 shrink-0 border-b lg:border-b-0 lg:border-r border-[#E5E7EB] dark:border-white/[0.08] bg-white dark:bg-[#0E1118] p-4 flex flex-col justify-between gap-6">
         <div className="space-y-6">
           <div>
-            <p className="px-2.5 text-xs font-medium text-[#7A8088] dark:text-[#8E95A2]">
+            <p className="px-2.5 text-xs font-medium text-[#64748B] dark:text-[#94A3B8]">
               Study Notes
             </p>
             <div className="mt-2 space-y-1">
@@ -435,13 +435,13 @@ export const StudyDeskPreview: React.FC<StudyDeskPreviewProps> = ({
                     key={item.id}
                     type="button"
                     onClick={() => handleSelectSession(item.id)}
-                    className={`w-full text-left px-2.5 py-2 rounded-lg transition-colors ${
+                    className={`w-full text-left px-2.5 py-2 rounded-lg transition-colors border ${
                       active
-                        ? 'bg-black/[0.05] dark:bg-white/[0.07] text-[#1E2226] dark:text-white'
-                        : 'text-[#5B626B] dark:text-[#9CA3AF] hover:bg-black/[0.03] dark:hover:bg-white/[0.04]'
+                        ? 'bg-[#F9FAFB] dark:bg-white/[0.07] border-[#E5E7EB] dark:border-white/[0.1] text-[#0F172A] dark:text-white'
+                        : 'border-transparent text-[#64748B] dark:text-[#94A3B8] hover:bg-black/[0.03] dark:hover:bg-white/[0.04]'
                     }`}
                   >
-                    <span className="block text-xs text-[#C24822] dark:text-[#E86A42] font-medium">
+                    <span className="block text-xs text-[#2563EB] dark:text-[#60A5FA] font-medium">
                       {item.course}
                     </span>
                     <span className="mt-0.5 block text-sm font-medium truncate">
@@ -454,17 +454,17 @@ export const StudyDeskPreview: React.FC<StudyDeskPreviewProps> = ({
           </div>
 
           {/* 6-Anchor Mini-Screen Position Selector */}
-          <div className="pt-4 border-t border-black/[0.06] dark:border-white/[0.08] space-y-2.5 px-1">
+          <div className="pt-4 border-t border-[#E5E7EB] dark:border-white/[0.08] space-y-2.5 px-1">
             <div className="flex items-center justify-between">
-              <p className="text-xs font-medium text-[#7A8088] dark:text-[#8E95A2]">
+              <p className="text-xs font-medium text-[#64748B] dark:text-[#94A3B8]">
                 Wake Position
               </p>
-              <span className="text-[11px] font-medium text-[#C24822] dark:text-[#E86A42]">
+              <span className="text-[11px] font-medium text-[#2563EB] dark:text-[#60A5FA]">
                 {PLACEMENT_GRID.find((p) => p.id === wakeSettings.placement)?.label}
               </span>
             </div>
 
-            <div className="rounded-lg border border-black/[0.08] dark:border-white/[0.09] bg-[#F5F5F2] dark:bg-[#111319] p-1.5">
+            <div className="rounded-lg border border-[#E5E7EB] dark:border-white/[0.09] bg-[#F9FAFB] dark:bg-[#090B10] p-1.5">
               <div className="grid grid-cols-3 grid-rows-2 gap-1.5 h-16">
                 {PLACEMENT_GRID.map((opt) => {
                   const active = wakeSettings.placement === opt.id;
@@ -492,8 +492,8 @@ export const StudyDeskPreview: React.FC<StudyDeskPreviewProps> = ({
                           : 'justify-center'
                       } ${
                         active
-                          ? 'border-[#D85A34] bg-[#D85A34]/[0.1]'
-                          : 'border-black/[0.06] dark:border-white/[0.06] hover:bg-black/[0.03] dark:hover:bg-white/[0.04]'
+                          ? 'border-[#2563EB] bg-[#2563EB]/[0.08]'
+                          : 'border-[#E5E7EB] dark:border-white/[0.06] hover:bg-black/[0.03] dark:hover:bg-white/[0.04]'
                       }`}
                     >
                       <span
@@ -501,7 +501,7 @@ export const StudyDeskPreview: React.FC<StudyDeskPreviewProps> = ({
                           opt.id.endsWith('center') ? 'w-5' : 'w-3'
                         } ${
                           active
-                            ? 'bg-[#D85A34] dark:bg-[#E86A42]'
+                            ? 'bg-[#2563EB] dark:bg-[#60A5FA]'
                             : 'bg-black/20 dark:bg-white/25'
                         }`}
                       />
@@ -511,7 +511,7 @@ export const StudyDeskPreview: React.FC<StudyDeskPreviewProps> = ({
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-1 p-1 rounded-lg bg-black/[0.04] dark:bg-white/[0.06]">
+            <div className="grid grid-cols-2 gap-1 p-1 rounded-lg border border-[#E5E7EB] dark:border-white/[0.08] bg-[#F3F4F6] dark:bg-white/[0.05]">
               {(
                 [
                   { id: 'minimal' as WakeIdleStyle, label: 'Minimal' },
@@ -529,8 +529,8 @@ export const StudyDeskPreview: React.FC<StudyDeskPreviewProps> = ({
                   }
                   className={`py-1.5 px-2 rounded-md text-xs font-medium transition-colors ${
                     wakeSettings.idleStyle === opt.id
-                      ? 'bg-white dark:bg-[#1E2430] text-[#1E2226] dark:text-white shadow-sm'
-                      : 'text-[#5B626B] dark:text-[#9CA3AF]'
+                      ? 'bg-white dark:bg-[#1A1F2C] text-[#0F172A] dark:text-white shadow-sm'
+                      : 'text-[#64748B] dark:text-[#94A3B8]'
                   }`}
                 >
                   {opt.label}
@@ -541,11 +541,11 @@ export const StudyDeskPreview: React.FC<StudyDeskPreviewProps> = ({
         </div>
 
         {/* Quiet Sidebar Utilities */}
-        <div className="pt-3 border-t border-black/[0.06] dark:border-white/[0.08] flex items-center justify-between gap-2">
+        <div className="pt-3 border-t border-[#E5E7EB] dark:border-white/[0.08] flex items-center justify-between gap-2">
           <button
             type="button"
             onClick={onToggleSound}
-            className="inline-flex items-center gap-1.5 px-2.5 py-2 min-h-[40px] rounded-lg text-xs font-medium text-[#5B626B] dark:text-[#9CA3AF] hover:text-[#1E2226] dark:hover:text-white hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 px-2.5 py-2 min-h-[40px] rounded-lg text-xs font-medium text-[#64748B] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-white hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors whitespace-nowrap"
           >
             {soundEnabled ? (
               <Volume2 className="w-3.5 h-3.5" />
@@ -558,7 +558,7 @@ export const StudyDeskPreview: React.FC<StudyDeskPreviewProps> = ({
           <button
             type="button"
             onClick={onToggleDarkMode}
-            className="inline-flex items-center gap-1.5 px-2.5 py-2 min-h-[40px] rounded-lg text-xs font-medium text-[#5B626B] dark:text-[#9CA3AF] hover:text-[#1E2226] dark:hover:text-white hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 px-2.5 py-2 min-h-[40px] rounded-lg text-xs font-medium text-[#64748B] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-white hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors whitespace-nowrap"
             aria-label={darkMode ? 'Switch to studio light' : 'Switch to dark mode'}
           >
             {darkMode ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
@@ -576,16 +576,16 @@ export const StudyDeskPreview: React.FC<StudyDeskPreviewProps> = ({
         <div className="max-w-2xl w-full mx-auto space-y-6">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div>
-              <div className="flex items-center gap-2 text-xs text-[#7A8088] dark:text-[#8E95A2]">
+              <div className="flex items-center gap-2 text-xs text-[#64748B] dark:text-[#94A3B8]">
                 <span>{session.course}</span>
                 <span aria-hidden="true">·</span>
                 <span>{session.timestamp}</span>
                 <span aria-hidden="true">·</span>
-                <span className="text-[#C24822] dark:text-[#E86A42] font-medium">
+                <span className="text-[#2563EB] dark:text-[#60A5FA] font-medium">
                   Guardrails Active
                 </span>
               </div>
-              <h1 className="mt-2 font-display text-2xl sm:text-3xl font-semibold tracking-tight text-balance">
+              <h1 className="mt-2 font-display text-2xl sm:text-3xl font-semibold tracking-tight text-[#0F172A] dark:text-[#F8FAFC] text-balance">
                 {session.title}
               </h1>
             </div>
@@ -593,33 +593,33 @@ export const StudyDeskPreview: React.FC<StudyDeskPreviewProps> = ({
             <button
               type="button"
               onClick={() => setWakeTriggerCount((c) => c + 1)}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-lg border border-black/12 dark:border-white/15 hover:border-[#D85A34]/60 text-xs font-medium transition-colors whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-lg border border-[#E5E7EB] dark:border-white/[0.12] bg-white dark:bg-[#11141C] hover:border-[#2563EB]/50 text-xs font-medium text-[#0F172A] dark:text-[#F8FAFC] transition-colors whitespace-nowrap shrink-0"
             >
-              <Mic className="w-3.5 h-3.5 text-[#D85A34] dark:text-[#E86A42]" />
+              <Mic className="w-3.5 h-3.5 text-[#2563EB] dark:text-[#60A5FA]" />
               <span>Say “Hey, Classmate”</span>
             </button>
           </div>
 
-          <div className="rounded-xl border border-black/[0.08] dark:border-white/[0.09] bg-white dark:bg-[#12151C] p-5">
-            <p className="text-xs font-medium text-[#7A8088] dark:text-[#8E95A2]">
+          <div className="rounded-2xl border border-[#E5E7EB] dark:border-white/[0.09] bg-white dark:bg-[#11141C] p-5">
+            <p className="text-xs font-medium text-[#64748B] dark:text-[#94A3B8]">
               Your Note
             </p>
-            <p className="mt-1.5 text-sm sm:text-base text-[#1E2226] dark:text-[#E5E7EB] leading-relaxed">
+            <p className="mt-1.5 text-sm sm:text-base text-[#0F172A] dark:text-[#E2E8F0] leading-relaxed">
               {session.studentNote}
             </p>
           </div>
 
           {cameraOpen && (
-            <div className="rounded-xl border border-black/[0.08] dark:border-white/[0.09] bg-white dark:bg-[#12151C] p-5 space-y-4">
+            <div className="rounded-2xl border border-[#E5E7EB] dark:border-white/[0.09] bg-white dark:bg-[#11141C] p-5 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="text-xs font-medium text-[#7A8088] dark:text-[#8E95A2]">
+                <span className="text-xs font-medium text-[#64748B] dark:text-[#94A3B8]">
                   Camera Optical Lock · {session.detectedConcept}
                 </span>
                 <div className="flex items-center gap-2">
                   <button
                     type="button"
                     onClick={triggerInlineScan}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-lg border border-black/10 dark:border-white/12 text-xs font-medium hover:bg-black/[0.03] dark:hover:bg-white/[0.05] transition-colors whitespace-nowrap"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-lg border border-[#E5E7EB] dark:border-white/[0.12] bg-white dark:bg-[#11141C] text-xs font-medium text-[#0F172A] dark:text-[#F8FAFC] hover:bg-[#F8FAFC] dark:hover:bg-white/[0.05] transition-colors whitespace-nowrap"
                   >
                     <RotateCcw className="w-3.5 h-3.5" />
                     <span>Scan Line</span>
@@ -627,7 +627,7 @@ export const StudyDeskPreview: React.FC<StudyDeskPreviewProps> = ({
                   <button
                     type="button"
                     onClick={handleToggleLiveWebcam}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-lg border border-black/10 dark:border-white/12 text-xs font-medium hover:bg-black/[0.03] dark:hover:bg-white/[0.05] transition-colors whitespace-nowrap"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-lg border border-[#E5E7EB] dark:border-white/[0.12] bg-white dark:bg-[#11141C] text-xs font-medium text-[#0F172A] dark:text-[#F8FAFC] hover:bg-[#F8FAFC] dark:hover:bg-white/[0.05] transition-colors whitespace-nowrap"
                   >
                     {liveWebcam ? (
                       <>
@@ -645,7 +645,7 @@ export const StudyDeskPreview: React.FC<StudyDeskPreviewProps> = ({
               </div>
 
               {cameraNotice && (
-                <p className="text-xs text-[#7A8088] dark:text-[#8E95A2]">
+                <p className="text-xs text-[#64748B] dark:text-[#94A3B8]">
                   {cameraNotice}
                 </p>
               )}
@@ -669,7 +669,7 @@ export const StudyDeskPreview: React.FC<StudyDeskPreviewProps> = ({
           {/* Inline Guided Steps */}
           <div className="space-y-2.5">
             <div className="flex items-center justify-between">
-              <p className="text-xs font-medium text-[#7A8088] dark:text-[#8E95A2]">
+              <p className="text-xs font-medium text-[#64748B] dark:text-[#94A3B8]">
                 Classmate Guidance · Step {revealedStep} of 3
               </p>
               <button
@@ -682,7 +682,7 @@ export const StudyDeskPreview: React.FC<StudyDeskPreviewProps> = ({
                     return next;
                   })
                 }
-                className="inline-flex items-center gap-1 text-xs font-medium text-[#C24822] dark:text-[#E86A42] hover:underline py-1"
+                className="inline-flex items-center gap-1 text-xs font-medium text-[#2563EB] dark:text-[#60A5FA] hover:underline py-1"
               >
                 <span>
                   {revealedStep < 3
@@ -708,11 +708,11 @@ export const StudyDeskPreview: React.FC<StudyDeskPreviewProps> = ({
                       className="flex items-center gap-3 py-1"
                       aria-hidden="true"
                     >
-                      <span className="flex-1 h-[1.5px] bg-[#D85A34]/45 dark:bg-[#E86A42]/45" />
-                      <span className="font-mono-tabular text-[11px] font-medium text-[#C24822] dark:text-[#E86A42] whitespace-nowrap">
+                      <span className="flex-1 h-[1.5px] bg-[#2563EB]/35 dark:bg-[#60A5FA]/40" />
+                      <span className="font-mono-tabular text-[11px] font-medium text-[#2563EB] dark:text-[#60A5FA] whitespace-nowrap">
                         Guardrail Pause · Answer Held
                       </span>
-                      <span className="flex-1 h-[1.5px] bg-[#D85A34]/45 dark:bg-[#E86A42]/45" />
+                      <span className="flex-1 h-[1.5px] bg-[#2563EB]/35 dark:bg-[#60A5FA]/40" />
                     </div>
                   )}
                   <button
@@ -728,10 +728,10 @@ export const StudyDeskPreview: React.FC<StudyDeskPreviewProps> = ({
                       settledFinal
                         ? 'border-[#059669]/45 bg-[#059669]/[0.04] dark:bg-[#34D399]/[0.07]'
                         : active
-                        ? 'border-[#D85A34]/60 bg-white dark:bg-[#12151C]'
+                        ? 'border-[#2563EB]/60 bg-white dark:bg-[#11141C]'
                         : unlocked
-                        ? 'border-black/[0.08] dark:border-white/[0.09] bg-white/70 dark:bg-[#12151C]/70'
-                        : 'border-black/[0.06] dark:border-white/[0.07] opacity-55 hover:opacity-80'
+                        ? 'border-[#E5E7EB] dark:border-white/[0.09] bg-white/80 dark:bg-[#11141C]/80'
+                        : 'border-[#E5E7EB] dark:border-white/[0.07] opacity-60 hover:opacity-85'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-3">
@@ -739,7 +739,7 @@ export const StudyDeskPreview: React.FC<StudyDeskPreviewProps> = ({
                         className={`font-mono-tabular text-xs font-medium ${
                           settledFinal
                             ? 'text-[#059669] dark:text-[#34D399]'
-                            : 'text-[#C24822] dark:text-[#E86A42]'
+                            : 'text-[#2563EB] dark:text-[#60A5FA]'
                         }`}
                       >
                         {st.label}
@@ -749,7 +749,7 @@ export const StudyDeskPreview: React.FC<StudyDeskPreviewProps> = ({
                           className={`text-xs ${
                             settledFinal
                               ? 'text-[#059669] dark:text-[#34D399] font-medium'
-                              : 'text-[#7A8088] dark:text-[#8E95A2]'
+                              : 'text-[#64748B] dark:text-[#94A3B8]'
                           }`}
                         >
                           {settledFinal
@@ -767,10 +767,10 @@ export const StudyDeskPreview: React.FC<StudyDeskPreviewProps> = ({
                         )}
                       </div>
                     </div>
-                    <p className="mt-1.5 text-sm font-medium text-[#1E2226] dark:text-white">
+                    <p className="mt-1.5 text-sm font-medium text-[#0F172A] dark:text-white">
                       {st.prompt}
                     </p>
-                    <p className="mt-1 text-xs text-[#5B626B] dark:text-[#9CA3AF]">
+                    <p className="mt-1 text-xs text-[#475569] dark:text-[#94A3B8]">
                       {st.detail}
                     </p>
                   </button>

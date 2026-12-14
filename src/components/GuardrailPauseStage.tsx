@@ -257,9 +257,9 @@ export const GuardrailPauseStage: React.FC<GuardrailPauseStageProps> = ({
       ? Math.sin(((t - 960) / 500) * Math.PI) * 5
       : 0;
 
-  const terracotta = darkMode ? '#E86A42' : '#D85A34';
-  const ink = darkMode ? '#F3F4F6' : '#1E2226';
-  const mutedInk = darkMode ? '#9CA3AF' : '#5B626B';
+  const accent = darkMode ? '#60A5FA' : '#2563EB';
+  const ink = darkMode ? '#F8FAFC' : '#0F172A';
+  const mutedInk = darkMode ? '#94A3B8' : '#475569';
   const emerald = darkMode ? '#34D399' : '#059669';
 
   return (
@@ -269,42 +269,42 @@ export const GuardrailPauseStage: React.FC<GuardrailPauseStageProps> = ({
         <div className="space-y-2.5">
           {/* Guided Step 1 */}
           <div
-            className="rounded-xl border border-black/[0.08] dark:border-white/[0.09] bg-[#FBFBF9] dark:bg-[#0D0F14] px-4 py-3"
+            className="rounded-xl border border-[#E5E7EB] dark:border-white/[0.09] bg-[#F9FAFB] dark:bg-[#0B0E15] px-4 py-3"
             style={{
               opacity: step1T,
               transform: `translateY(${(1 - step1T) * 10}px)`,
             }}
           >
             <div className="flex items-center justify-between gap-2">
-              <span className="font-mono-tabular text-[11px] font-medium text-[#7A8088] dark:text-[#8E95A2]">
+              <span className="font-mono-tabular text-[11px] font-medium text-[#64748B] dark:text-[#94A3B8]">
                 Step 01 · {problem.guidedSteps[0].caption}
               </span>
-              <span className="font-mono-tabular text-[11px] text-[#7A8088] dark:text-[#8E95A2]">
+              <span className="font-mono-tabular text-[11px] text-[#64748B] dark:text-[#94A3B8]">
                 Guided
               </span>
             </div>
-            <p className="mt-1 font-mono-tabular text-sm font-medium text-[#1E2226] dark:text-white">
+            <p className="mt-1 font-mono-tabular text-sm font-medium text-[#0F172A] dark:text-white">
               {problem.guidedSteps[0].math}
             </p>
           </div>
 
           {/* Guided Step 2 */}
           <div
-            className="rounded-xl border border-black/[0.08] dark:border-white/[0.09] bg-[#FBFBF9] dark:bg-[#0D0F14] px-4 py-3"
+            className="rounded-xl border border-[#E5E7EB] dark:border-white/[0.09] bg-[#F9FAFB] dark:bg-[#0B0E15] px-4 py-3"
             style={{
               opacity: step2T,
               transform: `translateY(${(1 - step2T) * 10}px)`,
             }}
           >
             <div className="flex items-center justify-between gap-2">
-              <span className="font-mono-tabular text-[11px] font-medium text-[#7A8088] dark:text-[#8E95A2]">
+              <span className="font-mono-tabular text-[11px] font-medium text-[#64748B] dark:text-[#94A3B8]">
                 Step 02 · {problem.guidedSteps[1].caption}
               </span>
-              <span className="font-mono-tabular text-[11px] text-[#7A8088] dark:text-[#8E95A2]">
+              <span className="font-mono-tabular text-[11px] text-[#64748B] dark:text-[#94A3B8]">
                 Guided
               </span>
             </div>
-            <p className="mt-1 font-mono-tabular text-sm font-medium text-[#1E2226] dark:text-white">
+            <p className="mt-1 font-mono-tabular text-sm font-medium text-[#0F172A] dark:text-white">
               {problem.guidedSteps[1].math}
             </p>
           </div>
@@ -323,12 +323,12 @@ export const GuardrailPauseStage: React.FC<GuardrailPauseStageProps> = ({
                 opacity: unlocked ? 1 - unlockT * 0.2 : Math.max(0.15, gateCatchT),
               }}
             >
-              <div className="relative flex-1 h-[1.5px] bg-black/[0.08] dark:bg-white/[0.1] overflow-hidden rounded-full">
+              <div className="relative flex-1 h-[1.5px] bg-[#E5E7EB] dark:bg-white/[0.1] overflow-hidden rounded-full">
                 <div
                   className="absolute inset-y-0 left-0 rounded-full"
                   style={{
                     width: `${gateCatchT * 100}%`,
-                    background: unlocked ? emerald : terracotta,
+                    background: unlocked ? emerald : accent,
                   }}
                 />
                 {gateSweepT > 0 && gateSweepT < 1 && !unlocked && (
@@ -347,7 +347,7 @@ export const GuardrailPauseStage: React.FC<GuardrailPauseStageProps> = ({
                 className={`font-mono-tabular text-[11px] font-semibold tracking-tight whitespace-nowrap ${
                   unlocked
                     ? 'text-[#059669] dark:text-[#34D399]'
-                    : 'text-[#C24822] dark:text-[#E86A42]'
+                    : 'text-[#2563EB] dark:text-[#60A5FA]'
                 }`}
               >
                 {unlocked
@@ -355,12 +355,12 @@ export const GuardrailPauseStage: React.FC<GuardrailPauseStageProps> = ({
                   : 'Guardrail Pause · Answer Held'}
               </span>
 
-              <div className="relative flex-1 h-[1.5px] bg-black/[0.08] dark:bg-white/[0.1] overflow-hidden rounded-full">
+              <div className="relative flex-1 h-[1.5px] bg-[#E5E7EB] dark:bg-white/[0.1] overflow-hidden rounded-full">
                 <div
                   className="absolute inset-y-0 right-0 rounded-full"
                   style={{
                     width: `${gateCatchT * 100}%`,
-                    background: unlocked ? emerald : terracotta,
+                    background: unlocked ? emerald : accent,
                   }}
                 />
               </div>
@@ -372,8 +372,8 @@ export const GuardrailPauseStage: React.FC<GuardrailPauseStageProps> = ({
                 unlocked
                   ? 'border-[#059669]/40 bg-[#059669]/[0.05] dark:bg-[#34D399]/[0.07]'
                   : deflectPulseMs > 0 && deflectPulseMs < 420
-                  ? 'border-[#D85A34] bg-[#D85A34]/[0.06] dark:bg-[#E86A42]/[0.08]'
-                  : 'border-black/[0.1] dark:border-white/[0.12] bg-white dark:bg-[#141822]'
+                  ? 'border-[#2563EB] bg-[#2563EB]/[0.06] dark:bg-[#3B82F6]/[0.08]'
+                  : 'border-[#E5E7EB] dark:border-white/[0.12] bg-white dark:bg-[#11141C]'
               }`}
               style={{
                 opacity: gateCatchT > 0.05 ? gateCatchT : 0,
@@ -395,20 +395,20 @@ export const GuardrailPauseStage: React.FC<GuardrailPauseStageProps> = ({
                       </span>
                     </div>
                     <div className="relative inline-block max-w-full pb-1.5">
-                      <p className="font-mono-tabular text-sm sm:text-base font-semibold text-[#1E2226] dark:text-white">
+                      <p className="font-mono-tabular text-sm sm:text-base font-semibold text-[#0F172A] dark:text-white">
                         {problem.unlockedFinalLine}
                       </p>
-                      <div className="absolute left-0 right-0 bottom-0 h-[2px] rounded-full bg-black/[0.06] dark:bg-white/[0.08] overflow-hidden">
+                      <div className="absolute left-0 right-0 bottom-0 h-[2px] rounded-full bg-[#E5E7EB] dark:bg-white/[0.08] overflow-hidden">
                         <div
                           className="h-full rounded-full"
                           style={{
                             width: `${unlockT * 100}%`,
-                            background: `linear-gradient(90deg, ${terracotta}, ${emerald})`,
+                            background: `linear-gradient(90deg, ${accent}, ${emerald})`,
                           }}
                         />
                       </div>
                     </div>
-                    <p className="text-xs text-[#5B626B] dark:text-[#9CA3AF] leading-relaxed">
+                    <p className="text-xs text-[#475569] dark:text-[#94A3B8] leading-relaxed">
                       {problem.unlockedExplanation}
                     </p>
                   </div>
@@ -423,14 +423,14 @@ export const GuardrailPauseStage: React.FC<GuardrailPauseStageProps> = ({
               ) : (
                 <div className="space-y-3">
                   {/* Blurred final-line preview under frosted optical veil */}
-                  <div className="flex items-center justify-between gap-3 rounded-lg bg-black/[0.03] dark:bg-white/[0.04] px-3 py-2">
+                  <div className="flex items-center justify-between gap-3 rounded-lg bg-[#F9FAFB] dark:bg-white/[0.04] border border-[#E5E7EB] dark:border-white/[0.06] px-3 py-2">
                     <span
-                      className="font-mono-tabular text-xs text-[#5B626B] dark:text-[#9CA3AF] select-none"
+                      className="font-mono-tabular text-xs text-[#475569] dark:text-[#94A3B8] select-none"
                       style={{ filter: 'blur(0.6px)' }}
                     >
                       {problem.lockedPreviewMask}
                     </span>
-                    <span className="font-mono-tabular text-[11px] text-[#C24822] dark:text-[#E86A42] whitespace-nowrap">
+                    <span className="font-mono-tabular text-[11px] font-medium text-[#2563EB] dark:text-[#60A5FA] whitespace-nowrap">
                       Paused
                     </span>
                   </div>
@@ -443,7 +443,7 @@ export const GuardrailPauseStage: React.FC<GuardrailPauseStageProps> = ({
                       transform: `translateY(${(1 - promptT) * 6}px)`,
                     }}
                   >
-                    <p className="text-xs sm:text-sm font-medium text-[#1E2226] dark:text-white leading-snug">
+                    <p className="text-xs sm:text-sm font-medium text-[#0F172A] dark:text-white leading-snug">
                       {problem.guardrailQuestion}
                     </p>
 
@@ -457,8 +457,8 @@ export const GuardrailPauseStage: React.FC<GuardrailPauseStageProps> = ({
                             onClick={() => onSelectChoice(choice)}
                             className={`px-3 py-2 min-h-[40px] rounded-lg border text-left font-mono-tabular text-xs font-medium transition-colors whitespace-nowrap truncate ${
                               isPicked && !choice.isCorrect
-                                ? 'border-[#D85A34] bg-[#D85A34]/10 text-[#C24822] dark:text-[#E86A42]'
-                                : 'border-black/10 dark:border-white/12 bg-[#FBFBF9] dark:bg-[#0E1117] hover:border-[#D85A34]/60 text-[#1E2226] dark:text-white'
+                                ? 'border-[#2563EB] bg-[#2563EB]/10 text-[#2563EB] dark:text-[#60A5FA]'
+                                : 'border-[#E5E7EB] dark:border-white/12 bg-[#F9FAFB] dark:bg-[#0E1117] hover:border-[#2563EB]/60 text-[#0F172A] dark:text-white'
                             }`}
                           >
                             {choice.label}
@@ -470,18 +470,18 @@ export const GuardrailPauseStage: React.FC<GuardrailPauseStageProps> = ({
                     {/* Feedback line or Guardrail Deflection Test */}
                     <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5">
                       {deflectPulseMs > 0 ? (
-                        <p className="inline-flex items-center gap-1.5 text-xs font-medium text-[#C24822] dark:text-[#E86A42]">
+                        <p className="inline-flex items-center gap-1.5 text-xs font-medium text-[#2563EB] dark:text-[#60A5FA]">
                           <ShieldAlert className="w-3.5 h-3.5 shrink-0" />
                           <span>
                             Guardrail held — Classmate never spoils the final line. Pick a move above.
                           </span>
                         </p>
                       ) : selectedChoice && !selectedChoice.isCorrect ? (
-                        <p className="text-xs text-[#C24822] dark:text-[#E86A42] leading-snug">
+                        <p className="text-xs text-[#2563EB] dark:text-[#60A5FA] leading-snug">
                           {selectedChoice.feedback}
                         </p>
                       ) : (
-                        <p className="text-xs text-[#7A8088] dark:text-[#8E95A2]">
+                        <p className="text-xs text-[#64748B] dark:text-[#94A3B8]">
                           {problem.nudgeCaption}
                         </p>
                       )}
@@ -489,7 +489,7 @@ export const GuardrailPauseStage: React.FC<GuardrailPauseStageProps> = ({
                       <button
                         type="button"
                         onClick={onAttemptSpoil}
-                        className="text-xs font-medium text-[#5B626B] dark:text-[#9CA3AF] hover:text-[#1E2226] dark:hover:text-white underline underline-offset-4 whitespace-nowrap"
+                        className="text-xs font-medium text-[#475569] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-white underline underline-offset-4 whitespace-nowrap"
                       >
                         Just give me the answer
                       </button>
@@ -503,13 +503,13 @@ export const GuardrailPauseStage: React.FC<GuardrailPauseStageProps> = ({
       </div>
 
       {/* Right Column: Visually Stimulating Live Math/Physics Intuition Diagram */}
-      <div className="lg:col-span-5 rounded-xl border border-black/[0.08] dark:border-white/[0.09] bg-[#FBFBF9] dark:bg-[#0B0D12] p-4 flex flex-col justify-between">
+      <div className="lg:col-span-5 rounded-xl border border-[#E5E7EB] dark:border-white/[0.09] bg-[#F9FAFB] dark:bg-[#0B0E15] p-4 flex flex-col justify-between">
         <div className="flex items-center justify-between gap-2">
-          <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#5B626B] dark:text-[#9CA3AF]">
-            <Sparkles className="w-3.5 h-3.5 text-[#D85A34] dark:text-[#E86A42]" />
+          <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#475569] dark:text-[#94A3B8]">
+            <Sparkles className="w-3.5 h-3.5 text-[#2563EB] dark:text-[#60A5FA]" />
             <span>Visual Intuition</span>
           </span>
-          <span className="font-mono-tabular text-[11px] text-[#7A8088] dark:text-[#8E95A2]">
+          <span className="font-mono-tabular text-[11px] text-[#64748B] dark:text-[#94A3B8]">
             {unlocked ? 'Complete' : t >= 1540 ? 'Paused · Hint Live' : 'Building'}
           </span>
         </div>
@@ -529,7 +529,7 @@ export const GuardrailPauseStage: React.FC<GuardrailPauseStageProps> = ({
                 unlocked={unlocked}
                 ink={ink}
                 mutedInk={mutedInk}
-                terracotta={terracotta}
+                terracotta={accent}
                 emerald={emerald}
               />
             )}
@@ -543,7 +543,7 @@ export const GuardrailPauseStage: React.FC<GuardrailPauseStageProps> = ({
                 unlocked={unlocked}
                 ink={ink}
                 mutedInk={mutedInk}
-                terracotta={terracotta}
+                terracotta={accent}
                 emerald={emerald}
               />
             )}
@@ -557,14 +557,14 @@ export const GuardrailPauseStage: React.FC<GuardrailPauseStageProps> = ({
                 unlocked={unlocked}
                 ink={ink}
                 mutedInk={mutedInk}
-                terracotta={terracotta}
+                terracotta={accent}
                 emerald={emerald}
               />
             )}
           </svg>
         </div>
 
-        <p className="text-[11px] text-[#7A8088] dark:text-[#8E95A2] text-center">
+        <p className="text-[11px] text-[#64748B] dark:text-[#94A3B8] text-center">
           {problem.diagramKind === 'chain-rule' &&
             'Outer exponential holds steady while the inner derivative peels out.'}
           {problem.diagramKind === 'ramp-force' &&

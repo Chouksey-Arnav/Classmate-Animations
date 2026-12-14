@@ -365,10 +365,10 @@ export const HeyClassmatePresence: React.FC<HeyClassmatePresenceProps> = ({
         transition={{
           layout: { type: 'spring', stiffness: 440, damping: 34 },
         }}
-        className={`relative bg-[#14161B]/95 text-[#F4F5F7] backdrop-blur-2xl border shadow-[0_14px_38px_rgba(0,0,0,0.28)] overflow-hidden transition-colors duration-200 ${
+        className={`relative bg-[#0D1017]/95 text-[#F8FAFC] backdrop-blur-2xl border shadow-[0_14px_38px_rgba(0,0,0,0.34)] overflow-hidden transition-colors duration-200 ${
           isExpanded
-            ? 'border-[#E86A42]/35 rounded-2xl'
-            : 'border-white/[0.12] hover:border-[#E86A42]/50 rounded-2xl'
+            ? 'border-[#3B82F6]/40 rounded-2xl'
+            : 'border-white/[0.12] hover:border-[#3B82F6]/50 rounded-2xl'
         } ${
           activePhase === 'guiding'
             ? 'w-[290px] sm:w-[332px]'
@@ -377,10 +377,10 @@ export const HeyClassmatePresence: React.FC<HeyClassmatePresenceProps> = ({
             : 'w-auto'
         }`}
       >
-        {/* Top delicate terracotta rim sheen when active */}
+        {/* Top delicate cobalt rim sheen when active */}
         {isExpanded && (
           <div
-            className="pointer-events-none absolute inset-x-6 top-0 h-[1px] bg-gradient-to-r from-transparent via-[#E86A42]/75 to-transparent"
+            className="pointer-events-none absolute inset-x-6 top-0 h-[1px] bg-gradient-to-r from-transparent via-[#60A5FA]/75 to-transparent"
             aria-hidden="true"
           />
         )}
@@ -391,7 +391,7 @@ export const HeyClassmatePresence: React.FC<HeyClassmatePresenceProps> = ({
               type="button"
               onClick={startWakeSequence}
               aria-label="Activate Hey, Classmate"
-              className="absolute inset-0 z-10 cursor-pointer rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E86A42]"
+              className="absolute inset-0 z-10 cursor-pointer rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B82F6]"
             />
           )}
 
@@ -467,7 +467,7 @@ export const HeyClassmatePresence: React.FC<HeyClassmatePresenceProps> = ({
                   aria-label="Toggle camera framing"
                   className={`p-1.5 min-h-[32px] min-w-[32px] rounded-xl transition-colors flex items-center justify-center ${
                     cameraLinked
-                      ? 'bg-[#E86A42]/20 text-[#E86A42]'
+                      ? 'bg-[#3B82F6]/20 text-[#60A5FA]'
                       : 'text-white/55 hover:text-white hover:bg-white/[0.08]'
                   }`}
                 >
@@ -479,7 +479,7 @@ export const HeyClassmatePresence: React.FC<HeyClassmatePresenceProps> = ({
                     type="button"
                     onClick={finishListeningEarly}
                     aria-label="Finish speaking"
-                    className="p-1.5 min-h-[32px] min-w-[32px] rounded-xl bg-[#D85A34] hover:bg-[#E86A42] text-white transition-colors flex items-center justify-center"
+                    className="p-1.5 min-h-[32px] min-w-[32px] rounded-xl bg-[#2563EB] hover:bg-[#3B82F6] text-white transition-colors flex items-center justify-center"
                   >
                     <Check className="w-3.5 h-3.5" />
                   </button>
@@ -509,7 +509,7 @@ export const HeyClassmatePresence: React.FC<HeyClassmatePresenceProps> = ({
                   <button
                     type="button"
                     onClick={startWakeSequence}
-                    className="text-xs font-medium text-[#E86A42] hover:underline py-0.5"
+                    className="text-xs font-medium text-[#60A5FA] hover:underline py-0.5"
                   >
                     Ask follow-up
                   </button>
