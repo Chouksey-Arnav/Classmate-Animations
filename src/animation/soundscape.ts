@@ -542,6 +542,115 @@ class StudioSoundscape {
       this.playChromaticPop();
     }
   }
+
+  public playMouseClick() {
+    if (!this.enabled) return;
+    this.playTactileClick(0, 1340, 0.024);
+    this.playTactileClick(0.028, 720, 0.012);
+  }
+
+  /**
+   * Deterministic audio cue sync for the 38.0s AutoMode Intro Video
+   */
+  public tickAutoModeVideo(timeMs: number, isPlaying: boolean) {
+    if (!this.enabled || !isPlaying) return;
+
+    // Act 1: Opening thesis (80ms) -> AutoMode ON (5050ms) -> Tone select (7350ms) -> Instructions typing -> Launch (10150ms)
+    if (timeMs >= 80 && timeMs < 360 && !this.firedCues.has('auto-open')) {
+      this.firedCues.add('auto-open');
+      this.playChromaticPop();
+    }
+    if (timeMs >= 5030 && timeMs < 5350 && !this.firedCues.has('auto-toggle-on')) {
+      this.firedCues.add('auto-toggle-on');
+      this.playMouseClick();
+      this.playConfirmClick();
+    }
+    if (timeMs >= 7330 && timeMs < 7640 && !this.firedCues.has('auto-tone-select')) {
+      this.firedCues.add('auto-tone-select');
+      this.playMouseClick();
+      this.playMatteTone(329.63, 0.24, 0.024, 0.01, 980);
+    }
+    if (timeMs >= 7640 && timeMs < 7900 && !this.firedCues.has('auto-instr-focus')) {
+      this.firedCues.add('auto-instr-focus');
+      this.playMouseClick();
+    }
+    for (let i = 0; i < 6; i++) {
+      const tickAt = 7850 + i * 230;
+      const cueKey = `auto-instr-type-${i}`;
+      if (timeMs >= tickAt && timeMs < tickAt + 220 && !this.firedCues.has(cueKey)) {
+        this.firedCues.add(cueKey);
+        this.playTypingKeyClick(i);
+      }
+    }
+    if (timeMs >= 10130 && timeMs < 10460 && !this.firedCues.has('auto-launch-modal')) {
+      this.firedCues.add('auto-launch-modal');
+      this.playMouseClick();
+      this.playConfirmClick();
+    }
+
+    // Act 2: AutoMode reads through article (11500ms) -> Copies prompt (16250ms)
+    if (timeMs >= 11500 && timeMs < 11840 && !this.firedCues.has('auto-read-start')) {
+      this.firedCues.add('auto-read-start');
+      this.playFlowDownloadSweep();
+    }
+    if (timeMs >= 16230 && timeMs < 16560 && !this.firedCues.has('auto-copy-prompt')) {
+      this.firedCues.add('auto-copy-prompt');
+      this.playMouseClick();
+      this.playPinpointConfirm();
+    }
+
+    // Act 3: AutoMode types Q1 in user's tone (18850..21600ms) -> Save & Next (22220ms) -> Q2-Q4 -> Submit (26850ms)
+    for (let i = 0; i < 12; i++) {
+      const tickAt = 18850 + i * 240;
+      const cueKey = `auto-q1-type-${i}`;
+      if (timeMs >= tickAt && timeMs < tickAt + 240 && !this.firedCues.has(cueKey)) {
+        this.firedCues.add(cueKey);
+        this.playTypingKeyClick(i);
+      }
+    }
+    if (timeMs >= 22200 && timeMs < 22520 && !this.firedCues.has('auto-save-next')) {
+      this.firedCues.add('auto-save-next');
+      this.playMouseClick();
+    }
+    for (let i = 0; i < 11; i++) {
+      const tickAt = 22850 + i * 270;
+      const cueKey = `auto-batch-type-${i}`;
+      if (timeMs >= tickAt && timeMs < tickAt + 240 && !this.firedCues.has(cueKey)) {
+        this.firedCues.add(cueKey);
+        this.playTypingKeyClick(i);
+      }
+    }
+    if (timeMs >= 26830 && timeMs < 27180 && !this.firedCues.has('auto-submit-done')) {
+      this.firedCues.add('auto-submit-done');
+      this.playMouseClick();
+      this.playStepSettle();
+    }
+
+    // Act 4: Notes takeaways appear (28650, 29650, 30650ms) & "You still learn stuff" click (32400ms)
+    if (timeMs >= 28650 && timeMs < 28980 && !this.firedCues.has('auto-note-1')) {
+      this.firedCues.add('auto-note-1');
+      this.playMatteTone(293.66, 0.35, 0.025, 0, 960);
+    }
+    if (timeMs >= 29650 && timeMs < 29980 && !this.firedCues.has('auto-note-2')) {
+      this.firedCues.add('auto-note-2');
+      this.playMatteTone(329.63, 0.35, 0.025, 0, 1020);
+    }
+    if (timeMs >= 30650 && timeMs < 30980 && !this.firedCues.has('auto-note-3')) {
+      this.firedCues.add('auto-note-3');
+      this.playMatteTone(440.0, 0.4, 0.028, 0, 1080);
+    }
+    if (timeMs >= 32380 && timeMs < 32720 && !this.firedCues.has('auto-learn-btn')) {
+      this.firedCues.add('auto-learn-btn');
+      this.playMouseClick();
+      this.playConfirmClick();
+    }
+
+    // Act 5: Closing seal (34650ms)
+    if (timeMs >= 34650 && timeMs < 35020 && !this.firedCues.has('auto-finale')) {
+      this.firedCues.add('auto-finale');
+      this.playChromaticPop();
+    }
+  }
 }
 
 export const soundscape = new StudioSoundscape();

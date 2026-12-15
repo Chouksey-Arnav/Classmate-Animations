@@ -23,6 +23,7 @@ import {
   ClassmateLandingPage,
   LandingTargetView,
 } from './ClassmateLandingPage';
+import { AutoModeStudio } from './AutoModeStudio';
 import { ClassmateVoiceStudio } from './ClassmateVoiceStudio';
 import { DifferentSoundsStudio } from './DifferentSoundsStudio';
 import { GuardrailPauseStudio } from './GuardrailPauseStudio';
@@ -38,6 +39,7 @@ type AppTab =
   | 'guardrail-settle'
   | 'studio'
   | 'voice'
+  | 'auto'
   | 'sounds';
 
 interface ClassmateStudioProps {
@@ -199,6 +201,8 @@ export const ClassmateStudio: React.FC<ClassmateStudioProps> = ({
       setActiveTab('camera');
     } else if (target === 'voice') {
       setActiveTab('voice');
+    } else if (target === 'auto') {
+      setActiveTab('auto');
     } else if (target === 'guardrail' || target === 'settlement') {
       setGuardrailView(target);
       setActiveTab('guardrail-settle');
@@ -226,6 +230,7 @@ export const ClassmateStudio: React.FC<ClassmateStudioProps> = ({
     { id: 'guardrail-settle', label: 'Guardrail & Settle' },
     { id: 'studio', label: 'Presence & Boot' },
     { id: 'voice', label: 'Classmate Voice' },
+    { id: 'auto', label: 'Auto Mode' },
     { id: 'sounds', label: 'Different Sounds' },
   ];
 
@@ -338,6 +343,14 @@ export const ClassmateStudio: React.FC<ClassmateStudioProps> = ({
 
       {activeTab === 'voice' && (
         <ClassmateVoiceStudio
+          darkMode={darkMode}
+          soundEnabled={soundEnabled}
+          onToggleSound={handleToggleSound}
+        />
+      )}
+
+      {activeTab === 'auto' && (
+        <AutoModeStudio
           darkMode={darkMode}
           soundEnabled={soundEnabled}
           onToggleSound={handleToggleSound}

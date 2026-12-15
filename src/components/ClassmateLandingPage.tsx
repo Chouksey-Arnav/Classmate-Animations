@@ -41,7 +41,8 @@ export type LandingTargetView =
   | 'presence'
   | 'motion'
   | 'anatomy'
-  | 'voice';
+  | 'voice'
+  | 'auto';
 
 interface ClassmateLandingPageProps {
   darkMode: boolean;
@@ -666,7 +667,15 @@ export const ClassmateLandingPage: React.FC<ClassmateLandingPageProps> = ({
               Every motion cue engineered around sustained focus.
             </h2>
           </div>
-          <div className="flex items-center gap-4">
+          <div className="flex flex-wrap items-center gap-4">
+            <button
+              type="button"
+              onClick={() => onOpenSandbox('auto')}
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#475569] dark:text-[#94A3B8] hover:text-[#2563EB] dark:hover:text-[#60A5FA] transition-colors whitespace-nowrap"
+            >
+              <span>Auto Mode Film</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </button>
             <button
               type="button"
               onClick={() => onOpenSandbox('voice')}
