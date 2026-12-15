@@ -727,7 +727,7 @@ export const AutoModeStudio: React.FC<AutoModeStudioProps> = ({
               {simPhase === 'copying' && 'Copied prompts · Stripping bloat…'}
               {simPhase === 'answering' &&
                 `Typing Q${activeQIndex + 1} (${activeTone.label})…`}
-              {simPhase === 'done' && 'Submitted · Notes Saved'}
+              {simPhase === 'done' && 'Draft Saved · Notes Saved'}
             </span>
           </div>
 

@@ -39,7 +39,7 @@ export const AUTO_MODE_ACTS: AutoModeActInfo[] = [
     label: '03 · Auto-Complete',
     title: 'Writes in Your Tone',
     subtitle:
-      'Completes and submits every answer hands-free—even while you step away.',
+      'Completes every answer in your tone, then hands it back for you to turn in.',
     jumpMs: 21000,
   },
   {
@@ -1823,7 +1823,7 @@ export function renderAutoModeFrame(
     ctx.fillStyle = submitted ? '#34D399' : '#CBD5E1';
     ctx.fillText(
       submitted
-        ? 'Submitted automatically in your exact writing tone — zero manual typing'
+        ? 'Saved as a draft in your writing tone — ready for you to review'
         : isPhase2
         ? 'Go take a shower or grab coffee — AutoMode finishes every box in your voice'
         : 'AutoMode types natural, direct answers matched to your saved tone',
@@ -1855,7 +1855,7 @@ export function renderAutoModeFrame(
       winH,
       'NEUR 201 · Auto-Completion in Your Voice',
       submitted
-        ? 'Submitted · 4 / 4 Complete'
+        ? 'Draft saved · 4 / 4 Complete'
         : `Tone Matched · ${completedCount} / 4`,
       submitted ? '#059669' : '#2563EB',
       t,
@@ -1886,7 +1886,7 @@ export function renderAutoModeFrame(
     ctx.fillStyle = submitted ? '#34D399' : '#93C5FD';
     ctx.fillText(
       submitted
-        ? '✓ Submitted  ·  Takeaways sent to Notes'
+        ? '✓ Draft saved  ·  Takeaways sent to Notes'
         : isPhase2
         ? 'Hands-free  ·  Step away anytime'
         : 'Typing directly into assignment…',
@@ -2188,7 +2188,7 @@ export function renderAutoModeFrame(
       ctx.font = '600 15px "Plus Jakarta Sans", system-ui, sans-serif';
       ctx.fillStyle = '#0F172A';
       ctx.fillText(
-        submitted ? 'Submitted cleanly.' : 'Step away anytime.',
+        submitted ? 'Ready for you.' : 'Step away anytime.',
         cardX + 18,
         contentY + 52
       );
@@ -2198,7 +2198,7 @@ export function renderAutoModeFrame(
       drawWrappedLines(
         ctx,
         submitted
-          ? 'All 4 responses submitted in your writing tone. Key takeaways synced to Notes.'
+          ? 'All 4 answers drafted in your tone. You review it and turn it in.'
           : 'Go take a shower or grab coffee—AutoMode completes every answer and saves your Notes.',
         cardX + 18,
         contentY + 76,
@@ -2226,7 +2226,7 @@ export function renderAutoModeFrame(
       ctx.font = '600 12.5px "Plus Jakarta Sans", system-ui, sans-serif';
       ctx.fillStyle = '#FFFFFF';
       ctx.fillText(
-        submitted ? '✓ Assignment Submitted' : 'Submit Assignment',
+        submitted ? '✓ Draft Saved' : 'Save Draft',
         subBtnX + subBtnW / 2,
         subBtnY + 24.5
       );
@@ -2289,8 +2289,8 @@ export function renderAutoModeFrame(
           : local < 7750
           ? 'Answering Q4…'
           : submitted
-          ? 'Submitted ✓'
-          : 'Submitting…';
+          ? 'Draft saved ✓'
+          : 'Saving draft…';
 
       const cSub = evalClickEnvelope(t, 18400 + 8450);
       drawCursor(
@@ -2453,7 +2453,7 @@ export function renderAutoModeFrame(
     ctx.font = '400 12.5px "DM Sans", system-ui, sans-serif';
     ctx.fillStyle = '#64748B';
     ctx.fillText(
-      'Written in your tone (4/4 submitted). Here is everything worth learning:',
+      'Written in your tone (4/4 drafted). Here is everything worth learning:',
       mainX,
       mainY + 56
     );
