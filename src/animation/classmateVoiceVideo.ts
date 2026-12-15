@@ -36,7 +36,7 @@ export const VOICE_VIDEO_ACTS: VoiceVideoActInfo[] = [
     index: 2,
     label: '03 · Parakeet V2 & V3',
     title: 'Dual Acoustic Architecture',
-    subtitle: 'Dedicated Parakeet V2 (English) and Parakeet V3 (25+ languages).',
+    subtitle: 'Dedicated Parakeet V2 (English) and Parakeet V3 (25 European languages).',
     jumpMs: 16800,
   },
   {
@@ -639,7 +639,7 @@ export function renderClassmateVoiceFrame(
       ctx.font = '500 11.5px "IBM Plex Mono", monospace';
       ctx.fillStyle = cobalt;
       ctx.fillText(
-        'Live Synthesis   ·   Filler Removal   ·   Parakeet V2 & V3   ·   25+ Languages',
+        'Live Synthesis   ·   Filler Removal   ·   Parakeet V2 & V3   ·   25 Languages',
         W / 2,
         378 + (1 - capT) * 6
       );
@@ -1165,7 +1165,7 @@ export function renderClassmateVoiceFrame(
     ctx.font = '600 22px "Plus Jakarta Sans", system-ui, sans-serif';
     ctx.fillStyle = ink;
     ctx.fillText(
-      'Parakeet V2 for English · Parakeet V3 for 25+ languages',
+      'Parakeet V2 for English · Parakeet V3 for 25 languages',
       W / 2,
       86
     );
@@ -1519,7 +1519,6 @@ export function renderClassmateVoiceFrame(
       ctx.restore();
 
       const latFill = easeOutExpo(clamp01((subT - 340) / 1400));
-      const latMs = Math.round(lerp(135, 78, latFill));
       const latBarX = v2BoxX + 14;
       const latBarY = v2BoxY + 55;
       const latBarW = v2BoxW - 118;
@@ -1535,7 +1534,7 @@ export function renderClassmateVoiceFrame(
       ctx.font = '600 11px "IBM Plex Mono", monospace';
       ctx.textAlign = 'right';
       ctx.fillStyle = latFill > 0.8 ? emerald : cobalt;
-      ctx.fillText(`${latMs} ms lock`, v2BoxX + v2BoxW - 14, v2BoxY + 60);
+      ctx.fillText(latFill > 0.8 ? 'Offline ready' : 'Loading', v2BoxX + v2BoxW - 14, v2BoxY + 60);
 
       ctx.strokeStyle = border;
       ctx.beginPath();
@@ -1546,7 +1545,7 @@ export function renderClassmateVoiceFrame(
       ctx.font = '500 11.5px "IBM Plex Mono", monospace';
       ctx.textAlign = 'left';
       ctx.fillStyle = ink;
-      ctx.fillText('English · Sub-100ms stream', leftX + 26, cyCard1 + 248);
+      ctx.fillText('English · On this computer', leftX + 26, cyCard1 + 248);
 
       ctx.textAlign = 'right';
       ctx.fillStyle = emerald;
@@ -1631,8 +1630,8 @@ export function renderClassmateVoiceFrame(
 
       ctx.font = '400 13px "DM Sans", system-ui, sans-serif';
       ctx.fillStyle = muted;
-      ctx.fillText('Seamless recognition across 25+ global', rightX + 26, cyCard2 + 93);
-      ctx.fillText('languages inside a single stream.', rightX + 26, cyCard2 + 112);
+      ctx.fillText('Recognition across 25 European', rightX + 26, cyCard2 + 93);
+      ctx.fillText('languages, detected automatically.', rightX + 26, cyCard2 + 112);
 
       // Live Animated Multilingual Script Carousel
       const v3BoxX = rightX + 26;
@@ -1650,7 +1649,7 @@ export function renderClassmateVoiceFrame(
         { lang: 'Español', code: 'ES · Auto', sample: '“Integración completada hoy”' },
         { lang: 'Français', code: 'FR · Auto', sample: '“Priorités du quatrième trimestre”' },
         { lang: 'Deutsch', code: 'DE · Auto', sample: '“Latenz unter neunzig Millisekunden”' },
-        { lang: '日本語', code: 'JA · Auto', sample: '「音声メモをワークスペースに統合」' },
+        { lang: 'Italiano', code: 'IT · Auto', sample: '“Appunti di biologia per domani”' },
         { lang: 'English', code: 'EN · Auto', sample: '“Unified across every studio brief”' },
       ];
       const slotMs = 960;
@@ -1704,7 +1703,7 @@ export function renderClassmateVoiceFrame(
       ctx.font = '500 11.5px "IBM Plex Mono", monospace';
       ctx.textAlign = 'left';
       ctx.fillStyle = ink;
-      ctx.fillText('25+ Languages · Auto-detect', rightX + 26, cyCard2 + 248);
+      ctx.fillText('25 Languages · Auto-detect', rightX + 26, cyCard2 + 248);
 
       ctx.textAlign = 'right';
       ctx.fillStyle = '#6366F1';
@@ -1808,8 +1807,8 @@ export function renderClassmateVoiceFrame(
     if (metricsT > 0.01) {
       const specs = [
         { val: '165 WPM', desc: '3.9× faster than typing', x: 266, accent: cobalt },
-        { val: '78 ms lock', desc: 'Parakeet V2 English precision', x: 480, accent: emerald },
-        { val: '25+ Languages', desc: 'Parakeet V3 auto-detection', x: 694, accent: '#6366F1' },
+        { val: 'Offline', desc: 'Runs on your own computer', x: 480, accent: emerald },
+        { val: '25 Languages', desc: 'Parakeet V3 auto-detection', x: 694, accent: '#6366F1' },
       ];
 
       ctx.save();

@@ -66,7 +66,8 @@ const WORKSPACE_DOCS: WorkspaceDoc[] = [
   },
 ];
 
-const MULTILINGUAL_CYCLE = ['English', 'Español', 'Français', 'Deutsch', '中文', 'हिन्दी'];
+// Parakeet V3 hears 25 European languages (not Chinese or Hindi).
+const MULTILINGUAL_CYCLE = ['English', 'Español', 'Français', 'Deutsch', 'Italiano', 'Português'];
 
 export const ClassmateVoiceStudio: React.FC<ClassmateVoiceStudioProps> = ({
   darkMode,
@@ -710,7 +711,7 @@ export const ClassmateVoiceStudio: React.FC<ClassmateVoiceStudioProps> = ({
                   Parakeet V3 · Multi-language
                 </span>
                 <span className="block text-xs text-[#64748B] dark:text-[#94A3B8]">
-                  25+ global languages · {MULTILINGUAL_CYCLE[langIdx]}
+                  25 European languages · {MULTILINGUAL_CYCLE[langIdx]}
                 </span>
               </div>
               {selectedModel === 'parakeet-v3' ? (

@@ -531,7 +531,7 @@ export const ClassmateLandingPage: React.FC<ClassmateLandingPageProps> = ({
               165 WPM Voice &amp; 440ms Dissolve
             </p>
             <p className="mt-1 text-xs text-[#475569] dark:text-[#94A3B8] leading-relaxed">
-              Invoke “Hey, Classmate” or dictate cleanly across 25+ languages
+              Invoke “Hey, Classmate” or dictate cleanly across 25 languages
               with Parakeet V2 &amp; V3 in a discreet corner capsule.
             </p>
           </div>
